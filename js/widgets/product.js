@@ -1210,11 +1210,11 @@
               '<div class="inline-actions"><button class="inline-button is-primary" type="submit"' + (state.busy ? " disabled" : "") + '>Save Profile</button><button class="inline-button" type="button" data-scene-delete="' + escapeHtml(scene.id) + '" aria-label="' + escapeHtml(state.confirmDeleteId === scene.id ? "Confirm delete " + scene.name + " Profile" : "Delete " + scene.name + " Profile") + '"' + (state.busy ? " disabled" : "") + '>' + (state.confirmDeleteId === scene.id ? "Confirm delete" : "Delete Profile") + '</button></div>' +
             '</form>';
           return '<article class="product-card' + (active ? " is-selected" : "") + '" data-scene-card="' + escapeHtml(scene.id) + '">' +
-            '<span class="product-card__topline">' + escapeHtml(scene.icon || "scene") + (scene.isBuiltIn ? " · Built in" : " · Custom") + '</span>' +
-            '<strong>' + escapeHtml(scene.name) + '</strong>' +
+            '<span class="product-card__topline">' + (scene.isBuiltIn ? "Built in" : "Custom") + '</span>' +
+            '<strong>' + escapeHtml(scene.name) + (active ? ' <span class="auxora-scene-active">Active</span>' : '') + '</strong>' +
             '<span class="product-card__meta">' + escapeHtml(friendlySurfaceNames(scene).join(" · ")) + '</span>' +
             '<div class="auxora-scene-stats"><span>' + escapeHtml(friendlyChoice(scene.density, "density")) + '</span><span>' + escapeHtml(String(scene.animationIntensity == null ? 25 : scene.animationIntensity)) + '% motion</span><span>' + escapeHtml(friendlyChoice(scene.performanceBudget, "performance")) + '</span></div>' +
-            '<div class="inline-actions">' + (active ? '<span class="inline-copy">Active Profile</span>' : '') + '<button class="inline-button" type="button" data-scene-duplicate="' + escapeHtml(scene.id) + '" aria-label="' + escapeHtml("Duplicate " + scene.name + " Profile") + '"' + (state.busy ? " disabled" : "") + '>Duplicate</button></div>' +
+            '<div class="inline-actions"><button class="inline-button" type="button" data-scene-duplicate="' + escapeHtml(scene.id) + '" aria-label="' + escapeHtml("Duplicate " + scene.name + " Profile") + '"' + (state.busy ? " disabled" : "") + '>Duplicate</button></div>' +
             customEditor +
           '</article>';
         }).join("") + '</div>' +
