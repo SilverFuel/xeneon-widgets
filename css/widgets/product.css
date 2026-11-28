@@ -276,11 +276,18 @@
     grid-area: stats;
   }
 
-  .auxora-scene-grid .inline-field {
+  /* Only a field placed straight in the card goes in the card's "display" row. The fields of a
+     custom Profile's editor are deeper, inside its form; this rule used to catch them too and
+     put all of them in one cell, on top of each other. */
+  .auxora-scene-grid .product-card > .inline-field {
     grid-area: display;
     grid-template-columns: auto minmax(160px, 1fr);
     align-items: center;
     gap: 10px;
+  }
+
+  .auxora-scene-grid .product-card > .product-mode-editor {
+    grid-column: 1 / -1;
   }
 
   .auxora-scene-grid .inline-select,
@@ -336,6 +343,20 @@
   padding: 5px 8px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
+}
+
+/* Marks the Profile in use, beside its name. It used to sit next to the Duplicate button, where
+   it squeezed the name on narrow cards. */
+.auxora-scene-active {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--dashboard-accent, currentColor);
+  border-radius: 999px;
+  color: var(--color-text-dim);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  vertical-align: middle;
 }
 
 .product-shell::before {
@@ -1231,5 +1252,135 @@ body .product-segments .product-segment > input[type="radio"] {
 
   body[data-active-widget-id="theme-studio"] form[data-form="theme-studio"] > [data-opacity-reset] {
     align-self: end;
+  }
+}
+
+/* Settings > Profiles on the EDGE. At arm's length the cards' text was 12 to 15px. Built-in
+   Profiles sit four to a row; one you made yourself takes a full row so its settings fit on a
+   single line under its name. Sizes are capped in px so the Text size setting can't push the
+   cards off the screen. */
+@media (min-width: 1800px) and (min-height: 600px) {
+  body[data-active-widget-id="scenes"] .auxora-scene-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  body[data-active-widget-id="scenes"] .auxora-scene-grid > .product-card:nth-child(n):nth-last-child(n) {
+    grid-column: span 1;
+    min-height: 0;
+    padding: 10px 14px;
+  }
+
+  body[data-active-widget-id="scenes"] .auxora-scene-grid > .product-card:has(> .product-mode-editor):nth-child(n) {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title meta actions"
+      "title stats actions"
+      "editor editor editor";
+    align-items: center;
+    column-gap: 22px;
+  }
+
+  /* "Built in" / "Custom" is dropped here to save a line per row: a Profile you made is the one
+     with its settings showing. */
+  body .auxora-scene-grid .product-card__topline {
+    display: none;
+  }
+
+  body .auxora-scene-grid .auxora-scene-active {
+    font-size: clamp(17px, 1.0625rem, 18px);
+  }
+
+  body .auxora-scene-grid .auxora-scene-stats span {
+    padding: 3px 8px;
+  }
+
+  body .auxora-scene-grid .product-card > strong {
+    align-self: center;
+    font-size: clamp(24px, 1.5rem, 28px);
+  }
+
+  body .auxora-scene-grid .product-card__meta {
+    font-size: clamp(18px, 1.125rem, 20px);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  body .auxora-scene-grid .auxora-scene-stats {
+    font-size: clamp(17px, 1.0625rem, 18px);
+  }
+
+  body .auxora-scene-grid .inline-copy,
+  body .product-shell:has(> .auxora-scene-grid) > .inline-copy,
+  body .product-shell:has(> .auxora-scene-grid) .router-inline-copy {
+    font-size: clamp(18px, 1.125rem, 20px);
+  }
+
+  body .dashboard-router-stage .auxora-scene-grid .inline-button,
+  body .dashboard-router-stage .product-shell:has(> .auxora-scene-grid) :is(.inline-select, .inline-input) {
+    min-block-size: 54px;
+    font-size: clamp(18px, 1.125rem, 20px);
+  }
+
+  body .dashboard-router-stage .product-shell:has(> .auxora-scene-grid) .inline-field > span {
+    font-size: clamp(17px, 1.0625rem, 18px);
+  }
+
+  body .product-shell:has(> .auxora-scene-grid) .metric-label {
+    font-size: clamp(20px, 1.25rem, 22px);
+  }
+
+  /* A custom Profile's settings: four fields, the motion slider, then Save and Delete, in one row. */
+  body .auxora-scene-grid .product-card > .product-mode-editor {
+    grid-area: editor;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(200px, 1fr) auto;
+    align-items: end;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  body .auxora-scene-grid .product-mode-editor .inline-form-grid--2 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* The card puts its own buttons in an area named "actions". The editor's Save and Delete are
+     buttons too, but belong at the end of the editor's row. */
+  body .auxora-scene-grid .product-mode-editor .inline-actions {
+    grid-area: auto;
+    align-self: end;
+    flex-wrap: nowrap;
+  }
+
+  /* Which screen uses which Profile: the explanation on the left, one dropdown per screen beside
+     it, each with the screen's name in front. The card's own title is dropped here; the
+     sentence under it says the same thing, and the line is needed to keep this to one screen. */
+  body .product-shell:has(> .auxora-scene-grid) > .list-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    align-items: center;
+    gap: 18px;
+    padding: 8px 14px;
+  }
+
+  body .product-shell:has(> .auxora-scene-grid) > .list-card .metric-label {
+    display: none;
+  }
+
+  body .product-shell:has(> .auxora-scene-grid) > .list-card .inline-form-grid--2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  body .product-shell:has(> .auxora-scene-grid) > .list-card .inline-field {
+    grid-template-columns: minmax(0, auto) minmax(170px, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+
+  body .product-shell:has(> .auxora-scene-grid) > .list-card .inline-field > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }

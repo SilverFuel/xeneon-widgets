@@ -1400,6 +1400,10 @@ async function validateProductSurfaceSemantics(cdp) {
   assert(layout.hasLiveStatus && !layout.hasOldControls, `Layout Editor retained ambiguous controls or omitted saved-change feedback: ${JSON.stringify(layout)}`);
   assert(!/sold or used/i.test(layout.copy || ""), "Layout Editor exposed internal sales-oriented copy");
 
+  // The Profiles check measures the custom Profile's settings row, which only sits side by side
+  // on a wide screen. Run it at the EDGE's size, then put the window back as it was.
+  const windowBeforeModes = (await cdp.send("Runtime.evaluate", { expression: "({ width: innerWidth, height: innerHeight })", returnByValue: true })).result?.value || { width: 2560, height: 720 };
+  await cdp.send("Emulation.setDeviceMetricsOverride", { width: 2560, height: 720, deviceScaleFactor: 1, mobile: false });
   const modes = await navigateAndEvaluate("scenes", "productModesTest", `(async () => {
     const wait = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
     const deadline = Date.now() + 15000;
@@ -1419,6 +1423,22 @@ async function validateProductSurfaceSemantics(cdp) {
       await wait(50);
     }
     const duplicateSnapshot = await fetch('/api/scenes', { cache: 'no-store' }).then(response => response.json());
+    // Every field and button of the custom Profile's editor must have its own place. A layout
+    // rule once put all four fields in one cell, on top of each other.
+    const editorOverlaps = [];
+    let editorOutsideCard = false;
+    if (editForm) {
+      const parts = Array.from(editForm.querySelectorAll('.inline-field, button'));
+      const label = node => (node.textContent || '').trim().slice(0, 16);
+      parts.forEach((first, index) => parts.slice(index + 1).forEach(second => {
+        const a = first.getBoundingClientRect();
+        const b = second.getBoundingClientRect();
+        if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) editorOverlaps.push(label(first) + ' / ' + label(second));
+      }));
+      const formBox = editForm.getBoundingClientRect();
+      const cardBox = editForm.closest('.product-card').getBoundingClientRect();
+      editorOutsideCard = formBox.left < cardBox.left - 1 || formBox.right > cardBox.right + 1 || formBox.bottom > cardBox.bottom + 1;
+    }
     let renamed = false;
     let firstDeleteArmed = false;
     let removed = false;
@@ -1464,6 +1484,7 @@ async function validateProductSurfaceSemantics(cdp) {
       expectedIds, duplicateIds, headerOptions, retiredActivationCount,
       duplicateCreatedCustom: (duplicateSnapshot.profiles || []).some(scene => scene && scene.isBuiltIn === false),
       customEditorVisible: Boolean(editForm),
+      editorOverlaps, editorOutsideCard,
       renamed,
       firstDeleteArmed,
       removed,
@@ -1477,7 +1498,9 @@ async function validateProductSurfaceSemantics(cdp) {
     && modes.retiredActivationCount === 0, `Mode controls did not render: ${JSON.stringify(modes)}`);
   assert(modes.labels.every(Boolean), `Modes exposed unnamed actions: ${JSON.stringify(modes.labels)}`);
   assert(new Set(modes.labels).size === modes.labels.length, `Mode action names are ambiguous: ${JSON.stringify(modes.labels)}`);
+  await cdp.send("Emulation.setDeviceMetricsOverride", { width: windowBeforeModes.width, height: windowBeforeModes.height, deviceScaleFactor: 1, mobile: false });
   assert(modes.duplicateCreatedCustom && modes.customEditorVisible && modes.renamed, `Duplicated Mode could not be edited through the UI: ${JSON.stringify(modes)}`);
+  assert(modes.editorOverlaps.length === 0 && !modes.editorOutsideCard, `A custom Profile's settings overlap each other or leave their card: ${JSON.stringify({ overlaps: modes.editorOverlaps, outsideCard: modes.editorOutsideCard })}`);
   assert(modes.firstDeleteArmed && modes.removed && modes.finalCustomCount === 0 && modes.finalActiveSceneId === "scene-work", `Custom Mode did not use a bounded delete flow or restore the default Mode: ${JSON.stringify(modes)}`);
 
   const recovery = await navigateAndEvaluate("installer", "productRecoveryTest", `(async () => {

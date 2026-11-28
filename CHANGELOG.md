@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Settings > Profiles on the XENEON EDGE: larger text (names 24px, everything else 17 to 20px, up from 12 to 15px) and four Profiles to a row. The seven built-in Profiles, the display dropdowns and the hint fit one screen at every Text size; adding a Profile of your own makes the screen scroll. The Profile in use is marked "Active" beside its name.
+- Fixed: a Profile you made yourself showed its four settings (name, theme, spacing, performance) stacked on top of each other, so they could not be read or used, in any window at least 1200px wide and 600px tall, the EDGE included. They now sit in their own places; on the EDGE the whole editor is one row.
+- Profile cards no longer show an internal icon word ("gamepad", "briefcase") above the name.
 - Quick controls on the XENEON EDGE: a wider drawer with larger text and 64px buttons (volume, mute, previous, pause, next, night display).
 - The side menu, tabs and header controls are 18px on the XENEON EDGE, up from 15px. They still grow with Text size, up to 23px, and no longer push the PC tabs onto a second row at 2048px wide.
 - Gaming with a game running, on the XENEON EDGE: larger labels and notes (FPS, GPU, CPU, RAM, Network, Session, the sound column). The Mic and Audio boxes are one row each, which leaves room for three app volumes under the Discord row at every text size. At the largest text size the mic button no longer wraps and the Discord row no longer runs past its column.
