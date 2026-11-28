@@ -164,6 +164,14 @@
       '</article>';
   }
 
+  // UniFi is optional and most people have none. With nothing linked, saved, found on the network
+  // or waiting on a certificate, the connect form folds away and the two UniFi lists are left out.
+  function unifiIsIdle(unifiData, state) {
+    var data = unifiData || {};
+    var trust = (state && state.unifiTrust) || (data.certificateTrustRequired ? { thumbprint: text(data.certificateThumbprint, "") } : null);
+    return !data.linked && !data.detected && !data.configured && !(trust && trust.thumbprint);
+  }
+
   function renderUniFiConnectCard(unifiData, state) {
     var draft = state.unifiDraft || {};
     function draftField(name, fallback) {
@@ -226,6 +234,16 @@
         (state.formMessage ? '<div class="network-form-message" data-tone="' + escapeHtml(state.formTone || "muted") + '"' + liveRegionAttributes(state.formTone === "danger" ? "alert" : "status") + '>' + escapeHtml(state.formMessage) + '</div>' : '') +
       '</form>';
 
+    if (unifiIsIdle(unifiData, state)) {
+      return '' +
+        '<article class="list-card inline-card network-unifi-card network-unifi-card--folded" data-link-state="' + escapeHtml(linkState) + '">' +
+          '<details class="network-unifi-fold" data-ui-key="network-unifi-fold" data-preserve-open>' +
+            '<summary><span>Connect UniFi</span><small>Optional</small></summary>' +
+            form +
+          '</details>' +
+        '</article>';
+    }
+
     return '' +
       '<article class="list-card inline-card network-unifi-card" data-link-state="' + escapeHtml(linkState) + '">' +
         '<div class="inline-card-header">' +
@@ -255,10 +273,12 @@
       return '<div class="inline-list-item inline-list-item--split" data-ui-key="network-ap-' + escapeHtml(text(ap.id, text(ap.mac, text(ap.name, "unknown")))) + '"><div><div class="inline-list-title">' + escapeHtml(text(ap.name, "Access Point")) + '</div><div class="inline-list-copy">' + escapeHtml(text(ap.status, "online") + (ap.channel ? " / " + ap.channel : "")) + '</div></div><div class="inline-list-meta">' + escapeHtml(String(optionalNumber(ap.clients) || 0) + " clients") + '</div></div>';
     });
     var dns = bridgeData.dnsServers.length ? bridgeData.dnsServers.join(", ") : "--";
+    var idle = unifiIsIdle(unifiData, state || {});
+    var unifiCard = renderUniFiConnectCard(unifiData, state || {});
 
     return '' +
       '<div class="inline-widget-shell network-command-shell">' +
-        '<div class="network-command-grid">' +
+        '<div class="network-command-grid' + (idle ? ' network-command-grid--no-unifi' : '') + '">' +
           renderNetworkQualityCard(bridgeData, unifiData) +
           '<section class="network-kpi-grid">' +
             metricCard("Download", formatRate(bridgeData.download), "Live throughput") +
@@ -266,7 +286,7 @@
             metricCard("Ping", formatValue(bridgeData.ping, " ms"), "Round trip") +
             metricCard("Adapter", networkTypeLabel(bridgeData.type), networkLinkSpeed(bridgeData.linkSpeedMbps)) +
           '</section>' +
-          renderUniFiConnectCard(unifiData, state || {}) +
+          (idle ? '' : unifiCard) +
           '<article class="list-card inline-card network-adapter-card">' +
             '<div class="inline-card-header"><div><div class="metric-label">Local path</div><div class="router-inline-copy">' + escapeHtml(text(bridgeData.name, bridgeData.source)) + '</div></div></div>' +
             '<div class="network-path-grid">' +
@@ -275,8 +295,9 @@
               networkPill("DNS", dns, "Resolvers", bridgeData.dnsServers.length ? "good" : "muted") +
             '</div>' +
           '</article>' +
-          renderNetworkListCard("Top clients", "UniFi usage", topClients, unifiData.linked ? "No client data" : "Link UniFi", unifiData.linked ? "Controller returned no clients." : "Clients appear after UniFi is linked.", "network-list-card--clients") +
-          renderNetworkListCard("Access points", "UniFi radios", apRows, unifiData.linked ? "No AP data" : "Link UniFi", unifiData.linked ? "Controller returned no access points." : "APs appear after UniFi is linked.", "network-list-card--aps") +
+          (idle ? unifiCard : '') +
+          (idle ? '' : renderNetworkListCard("Top clients", "UniFi usage", topClients, unifiData.linked ? "No client data" : "Link UniFi", unifiData.linked ? "Controller returned no clients." : "Clients appear after UniFi is linked.", "network-list-card--clients") +
+          renderNetworkListCard("Access points", "UniFi radios", apRows, unifiData.linked ? "No AP data" : "Link UniFi", unifiData.linked ? "Controller returned no access points." : "APs appear after UniFi is linked.", "network-list-card--aps")) +
         '</div>' +
       '</div>';
   }
@@ -510,6 +531,8 @@
   }
 
   runtime.registerHelpers({
+    renderNetworkWidget: renderNetworkWidget,
+    unifiIsIdle: unifiIsIdle,
     networkLinkSpeed: networkLinkSpeed,
     networkQualityLabel: networkQualityLabel,
     networkQualityScore: networkQualityScore,
