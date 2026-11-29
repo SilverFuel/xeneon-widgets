@@ -512,3 +512,79 @@ body.dashboard-native-page .router-inline-widget[data-card-size="compact"] .netw
     display: none;
   }
 }
+
+/* UniFi not in use (nothing linked, saved or found, no certificate to review): the connect form
+   is a closed "Connect UniFi" disclosure and the two UniFi lists are not drawn. */
+.network-unifi-card--folded {
+  align-self: start;
+}
+
+.network-unifi-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  font-size: max(15px, 0.9375rem);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.network-unifi-fold > summary small {
+  color: var(--color-text-dim);
+  font-size: max(13px, 0.8125rem);
+  font-weight: 500;
+}
+
+.network-unifi-fold[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* In the four-column layout the space the UniFi cards used goes to the four readings, as a
+   two-by-two block of large figures. The grid keeps its four columns: readiness, the readings
+   across the middle two, then Local path with the disclosure under it. Compact cards stay
+   stacked, as their own rules say. */
+@media (min-width: 2048px) and (min-height: 600px) {
+  /* Fill the screen; with the UniFi cards gone nothing else stretches the second row. */
+  body .router-inline-widget:not([data-card-size="compact"]) .network-command-shell:has(> .network-command-grid--no-unifi) {
+    min-height: 100%;
+  }
+
+  body .router-inline-widget:not([data-card-size="compact"]) .network-command-grid--no-unifi .network-kpi-grid {
+    grid-row: 1 / 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  body .router-inline-widget:not([data-card-size="compact"]) .network-command-grid--no-unifi .network-unifi-card {
+    grid-column: 4;
+    grid-row: 2;
+  }
+
+  body .router-inline-widget:not([data-card-size="compact"]) .network-command-grid--no-unifi .network-kpi-grid .metric-card {
+    align-content: center;
+    gap: 6px;
+  }
+
+  body .router-inline-widget:not([data-card-size="compact"]) .network-command-grid--no-unifi .network-kpi-grid .metric-value {
+    font-size: clamp(56px, calc(5.5vw - 56px), 88px);
+    line-height: 1.2;
+  }
+
+  body .router-inline-widget:not([data-card-size="compact"]) .network-command-grid--no-unifi .network-kpi-grid .metric-label {
+    font-size: clamp(22px, 1.375rem, 24px);
+  }
+
+  body .network-command-grid .network-unifi-fold > summary {
+    font-size: clamp(20px, 1.25rem, 22px);
+  }
+
+  body .network-command-grid .network-unifi-fold > summary small {
+    font-size: clamp(17px, 1.0625rem, 18px);
+  }
+
+  /* Opened at the larger Text sizes the form was 3px taller than the space under Local path. */
+  body .network-command-grid .network-unifi-fold[open] > summary {
+    margin-bottom: 2px;
+  }
+}
