@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Settings > Appearance on the XENEON EDGE: larger text (17 to 22px, up from 14 to 15px), labels in plain sentence case, and the settings in two rows instead of three. The screen now fits without scrolling at every Text size, including while a running game shows "Create a Profile for <game>" (it scrolled before). Fixed: the "Synthwave" swatch name was cut off at Extra large.
 - PC > Network without UniFi: the connect form is now a closed "Connect UniFi" line under Local path, and the two cards that only said "Link UniFi" are gone. On the XENEON EDGE the room goes to Download, Upload, Ping and Adapter as four large readings. Nothing changes once UniFi is linked, saved, found on the network or asking you to review a certificate.
 - Settings > Profiles on the XENEON EDGE: larger text (names 24px, everything else 17 to 20px, up from 12 to 15px) and four Profiles to a row. The seven built-in Profiles, the display dropdowns and the hint fit one screen at every Text size; adding a Profile of your own makes the screen scroll. The Profile in use is marked "Active" beside its name.
 - Fixed: a Profile you made yourself showed its four settings (name, theme, spacing, performance) stacked on top of each other, so they could not be read or used, in any window at least 1200px wide and 600px tall, the EDGE included. They now sit in their own places; on the EDGE the whole editor is one row.

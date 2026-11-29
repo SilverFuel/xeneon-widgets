@@ -1255,6 +1255,55 @@ body .product-segments .product-segment > input[type="radio"] {
   }
 }
 
+/* Appearance text on the EDGE: was 14 to 15px. Capped in px so the panel stays on one screen at
+   every Text size. The field labels' cap must stay above 21.25px (1.0625rem at Large): the Text
+   size check needs its label strictly larger at each step. */
+@media (min-width: 1800px) and (min-height: 600px) {
+  /* The vw term keeps "Synthwave" inside its swatch on narrower wide screens (1800px). */
+  body[data-active-widget-id="theme-studio"] .product-swatch strong {
+    font-size: clamp(18px, min(1.125rem, 1.07vw), 22px);
+  }
+
+  /* Plain sentence case: the spaced capitals made "Open active game automatically" wrap. */
+  body[data-active-widget-id="theme-studio"] form[data-form="theme-studio"] .inline-field > span {
+    font-size: clamp(17px, 1.0625rem, 22px);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  body[data-active-widget-id="theme-studio"] .dashboard-router-stage form[data-form="theme-studio"] :is(.inline-select, .inline-button, .inline-input),
+  body[data-active-widget-id="theme-studio"] .dashboard-router-stage .product-game-profile .inline-button {
+    min-block-size: 54px;
+    font-size: clamp(18px, 1.125rem, 22px);
+  }
+
+  /* Two rows instead of three: six columns, Text size across two of them. The row this frees is
+     what leaves room for "Theme for" and "Create a Profile for <game>" above the swatches. */
+  body[data-active-widget-id="theme-studio"] form[data-form="theme-studio"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-content: center;
+    row-gap: 18px;
+  }
+
+  body[data-active-widget-id="theme-studio"] form[data-form="theme-studio"] .product-segmented {
+    grid-column: span 2;
+  }
+
+  /* Each button as wide as its word, so "Extra large" stays on one line at 2048 wide. */
+  body[data-active-widget-id="theme-studio"] form[data-form="theme-studio"] .product-segments {
+    grid-template-columns: auto auto auto;
+  }
+
+  body[data-active-widget-id="theme-studio"] .dashboard-router-stage form[data-form="theme-studio"] .product-segment > span {
+    font-size: clamp(18px, 1.125rem, 20px);
+    white-space: nowrap;
+  }
+
+  body[data-active-widget-id="theme-studio"] .product-theme-picker .inline-copy {
+    font-size: clamp(18px, 1.125rem, 20px);
+  }
+}
+
 /* Settings > Profiles on the EDGE. At arm's length the cards' text was 12 to 15px. Built-in
    Profiles sit four to a row; one you made yourself takes a full row so its settings fit on a
    single line under its name. Sizes are capped in px so the Text size setting can't push the
