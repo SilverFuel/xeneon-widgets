@@ -82,3 +82,16 @@ test("found, saved or under certificate review: the form is in plain view", () =
   const review = draw(unifi({ certificateTrustRequired: true, certificateThumbprint: "AB:CD:EF", certificateSubject: "unifi.local" }));
   assert.ok(review.includes('data-link-state="review"') && review.includes("AB:CD:EF") && review.includes("Trust and connect") && !review.includes("<details"));
 });
+
+test("a failed request does not fold a UniFi setup the host last reported in use", () => {
+  // After a failed request the panel holds an empty snapshot; unifiSeen is the host's last real answer.
+  const failed = draw(unifi(), { unifiSeen: unifi({ linked: true, configured: true }) });
+  assert.ok(!failed.includes("<details") && !failed.includes("network-command-grid--no-unifi"));
+  assert.ok(failed.includes("Top clients") && failed.includes("Access points"));
+  const saved = draw(unifi(), { unifiSeen: unifi({ configured: true }) });
+  assert.ok(!saved.includes("<details"), "a saved setup stays in plain view too");
+  const stillNone = draw(unifi(), { unifiSeen: unifi() });
+  assert.ok(stillNone.includes("<details") && stillNone.includes("network-command-grid--no-unifi"), "last answer said not in use: stays folded");
+  const firstFailure = draw(unifi(), {});
+  assert.ok(firstFailure.includes("<details"), "before any answer the empty snapshot decides, as on first draw");
+});

@@ -172,6 +172,12 @@
     return !data.linked && !data.detected && !data.configured && !(trust && trust.thumbprint);
   }
 
+  // Decide from the host's last real answer. A request that failed leaves an empty snapshot,
+  // which says nothing about whether UniFi is in use, so it must not fold a linked setup away.
+  function unifiFolded(unifiData, state) {
+    return unifiIsIdle((state && state.unifiSeen) || unifiData, state);
+  }
+
   function renderUniFiConnectCard(unifiData, state) {
     var draft = state.unifiDraft || {};
     function draftField(name, fallback) {
@@ -234,7 +240,7 @@
         (state.formMessage ? '<div class="network-form-message" data-tone="' + escapeHtml(state.formTone || "muted") + '"' + liveRegionAttributes(state.formTone === "danger" ? "alert" : "status") + '>' + escapeHtml(state.formMessage) + '</div>' : '') +
       '</form>';
 
-    if (unifiIsIdle(unifiData, state)) {
+    if (unifiFolded(unifiData, state)) {
       return '' +
         '<article class="list-card inline-card network-unifi-card network-unifi-card--folded" data-link-state="' + escapeHtml(linkState) + '">' +
           '<details class="network-unifi-fold" data-ui-key="network-unifi-fold" data-preserve-open>' +
@@ -273,7 +279,7 @@
       return '<div class="inline-list-item inline-list-item--split" data-ui-key="network-ap-' + escapeHtml(text(ap.id, text(ap.mac, text(ap.name, "unknown")))) + '"><div><div class="inline-list-title">' + escapeHtml(text(ap.name, "Access Point")) + '</div><div class="inline-list-copy">' + escapeHtml(text(ap.status, "online") + (ap.channel ? " / " + ap.channel : "")) + '</div></div><div class="inline-list-meta">' + escapeHtml(String(optionalNumber(ap.clients) || 0) + " clients") + '</div></div>';
     });
     var dns = bridgeData.dnsServers.length ? bridgeData.dnsServers.join(", ") : "--";
-    var idle = unifiIsIdle(unifiData, state || {});
+    var idle = unifiFolded(unifiData, state || {});
     var unifiCard = renderUniFiConnectCard(unifiData, state || {});
 
     return '' +
@@ -389,6 +395,9 @@
 
       return Promise.all([bridgeRequest, unifiRequest]).then(function (results) {
         state.bridge = normalizeNetworkSnapshot(results[0] || {});
+        if (results[1]) {
+          state.unifiSeen = results[1];
+        }
         state.unifi = results[1] || normalizeUnifiSnapshot({});
         state.unifiTrust = getCertificateTrust(state.unifi);
         state.statusText = state.unifiTrust ? "Review certificate" : state.unifi.linked ? "UniFi linked" : state.unifi.detected ? "UniFi detected" : statusTextFromPayload(state.bridge, "Live");
@@ -425,6 +434,7 @@
         }
       }, 12000).then(function (payload) {
         state.unifi = normalizeUnifiSnapshot(payload);
+        state.unifiSeen = state.unifi;
         state.unifiTrust = getCertificateTrust(state.unifi);
         if (state.unifiTrust) {
           state.unifiDraft = draft;
@@ -469,6 +479,7 @@
         body: {}
       }, 5000).then(function (payload) {
         state.unifi = normalizeUnifiSnapshot(payload);
+        state.unifiSeen = state.unifi;
         state.unifiDraft = {};
         state.unifiTrust = null;
         state.statusText = "UniFi optional";
@@ -533,6 +544,7 @@
   runtime.registerHelpers({
     renderNetworkWidget: renderNetworkWidget,
     unifiIsIdle: unifiIsIdle,
+    unifiFolded: unifiFolded,
     networkLinkSpeed: networkLinkSpeed,
     networkQualityLabel: networkQualityLabel,
     networkQualityScore: networkQualityScore,
