@@ -1,5 +1,36 @@
 # Auxora
 
+**A game hub for the Corsair XENEON EDGE.** Auxora fills the 2560x720 touchscreen below your monitor with what you reach for while you play: PC readings, mic and game audio, your Steam library, and a panel for the game you're in. When a game starts it switches to that game's look and panel by itself, and switches back when you quit.
+
+Free Windows beta. An independent project, not made by or affiliated with CORSAIR. Screens below use sample data.
+
+![Home: clock, CPU, network, next event, recently played](docs/screenshots/home.jpg)
+
+![Gaming while a game runs: FPS, GPU, CPU, RAM, network, mic and per-app volume](docs/screenshots/gaming-in-game.jpg)
+
+![World of Warcraft panel: character, quests by zone, mic button, Apple Music](docs/screenshots/wow-forever.jpg)
+
+![Claude Code bar in the header, waiting for a decision](docs/screenshots/claude-code-bar.jpg)
+
+### What it does
+
+- **A Profile per game.** Theme, panel and settings switch when a game starts. Built in: World of Warcraft Forever, Battlefield and Fable. For any other game, open Settings > Appearance while it runs and choose **Create a Profile for <game>**. 16 themes.
+- **Gaming.** Your Steam library as a shelf of covers: tap to launch, with when you last played. While a game runs: FPS, GPU, CPU, RAM, network, mic mute, and volume per app, including a game/Discord balance. The FPS reading needs NVIDIA's FrameView SDK installed; everything else works without it.
+- **World of Warcraft Forever.** Your character, the quest log grouped by zone with progress, a large mic mute button, Apple Music play and skip, and a game/music or game/Discord volume balance. Character and quest data come from a small add-on in this repository (`addons/AuxoraCompanion`), copied into the game's AddOns folder.
+- **Claude Code watch.** A bar in the header shows when Claude Code is working, has finished, or is waiting for you, so you don't have to keep checking the terminal mid-game. One PowerShell script sets it up (`addons/ClaudeCode`).
+- **The rest.** Home with a large clock and readings; Media with output switching, app volumes and equalizer presets (with Equalizer APO installed); PC performance and network; Philips Hue rooms and lights; a Quick controls drawer for volume, playback and Night display.
+- **Readable from your chair.** Text size Normal, Large or Extra large, across the whole dashboard.
+
+### Who it's for
+
+PC players with a XENEON EDGE, or another touchscreen beside their monitor. It also lays out for other landscape, ultrawide and portrait touch displays, but it is designed for, and checked at, the EDGE's 2560x720.
+
+### Install
+
+Windows 10 version 1809 or newer, x64, with the Microsoft Edge WebView2 Evergreen Runtime. Download the setup EXE from [Releases](https://github.com/SilverFuel/xeneon-widgets/releases), check its SHA-256 and run it. The installer is unsigned, so Windows SmartScreen will warn you first. The full steps, including the checksum check, are under [Install And Uninstall Without Setup Questions](#install-and-uninstall-without-setup-questions). Problems and ideas go in [Issues](https://github.com/SilverFuel/xeneon-widgets/issues).
+
+![Settings > Appearance: 16 themes, Text size and display options](docs/screenshots/appearance.jpg)
+
 ## Free Public Beta
 
 Auxora is the adaptive successor to XENEON Edge Host. Version 0.3.x remains a free public beta. The free-beta Windows installer is unsigned; signed commercial candidates require the gated workflow and completed certification evidence. Do not charge for this build yet.
@@ -104,7 +135,7 @@ Auxora now includes:
 
 The update panel remains a beta foundation. Streaming, Widget Packs, and Phone Remote are not part of the dashboard; links saved to those panels open Audio & Media, Layout, and Appearance. Auxora does not load third-party code. Before charging customers, sign the Windows release and test the installer on clean hardware.
 
-Choose a section, then a panel tab. Settings stays available at the bottom of the section rail. **Settings > Layout** changes section order and visibility; hiding a section does not disable deep links or automatic game navigation. Recent apps appear on Home. The header Profile selector includes custom Profiles and Automatic switching. A game gets its own Profile from Settings > Appearance while it is running: choose **Create a Profile for <game>**, then pick its theme. That Profile is used whenever the game runs; other games keep Gaming. **Settings > Modes & automation** edits profiles and rules. Night display controls are in Quick controls.
+Choose a section, then a panel tab. Settings stays available at the bottom of the section rail. **Settings > Layout** changes section order and visibility; hiding a section does not disable deep links or automatic game navigation. Recent apps appear on Home. The header Profile selector includes custom Profiles and Automatic switching. A game gets its own Profile from Settings > Appearance while it is running: choose **Create a Profile for <game>**, then pick its theme. That Profile is used whenever the game runs; other games keep Gaming. **Settings > Profiles** lists the Profiles; duplicate one to make your own. Night display controls are in Quick controls.
 
 **Quick controls** adjusts system volume, mute, playback, and Night display without leaving the current panel. The volume slider sends a change when released, not on every movement. Audio and playback controls enable independently when the local service reports fresh, supported state; unavailable controls explain why. The drawer reads state only while open and visible, never retries a command automatically, and keeps track titles and app names out of this compact view. Full audio controls are under **Media > Audio & Media**.
 
