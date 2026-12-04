@@ -555,3 +555,53 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
 @media (forced-colors: active) {
   .auxora-mode-select option:checked { outline: 3px solid Highlight; outline-offset: -3px; box-shadow: none; }
 }
+
+/* Prism: a black theme whose accent is the hot orange core and whose secondary is the blue ring of
+   a light spectrum. On top of its two colours it uses the whole spectrum in three places:
+   - meters fill cool to hot, blue at the low end through green, yellow and orange to red, and a
+     bar shows the part of the spectrum its value reaches;
+   - the selected side menu item has a spectrum underline, and a thin spectrum line runs under
+     the header on every screen;
+   - the Auxora mark is a spectrum.
+   Only in the standard variant, not Night, not the high-contrast Readability option, and not in
+   Windows high contrast (forced colors). Nothing here moves. */
+@media not (forced-colors: active) {
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) {
+    --prism-spectrum: #4d93ff, #3ee07a 34%, #ffd84a 58%, #ff9a1f 78%, #ff3b2f;
+  }
+
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.progress-track, .game-focus-metric i, .game-focus-progress, .game-mode-progress) {
+    container-type: inline-size;
+  }
+
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.progress-track, .game-focus-progress, .game-mode-progress) > span,
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric i::after {
+    background: linear-gradient(90deg, var(--prism-spectrum)) left / 100cqi 100% no-repeat;
+  }
+
+  /* A 3px spectrum underline on the selected menu item, inside its own fill, so nothing moves. */
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-section-link.is-active {
+    background:
+      linear-gradient(90deg, var(--prism-spectrum)) left bottom / 100% 3px no-repeat,
+      var(--theme-section-selected);
+  }
+
+  /* A thin spectrum line under the header on every screen. */
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .router-viewer__header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--prism-spectrum));
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-brand__mark {
+    background: linear-gradient(135deg, #ff3b2f, #ff9a1f 30%, #ffd84a 50%, #3ee07a 70%, #4d93ff);
+  }
+}
+

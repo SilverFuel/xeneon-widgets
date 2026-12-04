@@ -134,6 +134,7 @@
     { id: "rose", name: "Rose", scheme: "dark", page: "#1a0f16", surface: "#281722", text: "#f7e8ef", accent: "#fb7185", secondary: "#f0abfc" },
     { id: "slate", name: "Slate", scheme: "dark", page: "#11161b", surface: "#1b232b", text: "#e5eaf0", accent: "#8fb4d9", secondary: "#f0b86e" },
     { id: "mono", name: "Mono", scheme: "dark", page: "#0c0c0d", surface: "#18181a", text: "#f2f2f3", accent: "#e5e5e7", secondary: "#8e8e93" },
+    { id: "prism", name: "Prism", scheme: "dark", page: "#060608", surface: "#111116", text: "#f4f2ee", accent: "#ff9a1f", secondary: "#4d93ff" },
     { id: "arctic", name: "Arctic", scheme: "light", page: "#f2f7fb", surface: "#ffffff", text: "#12283a", accent: "#0b6fa4", secondary: "#5b8def" },
     { id: "sand", name: "Sand", scheme: "light", page: "#f6f1e7", surface: "#fffaf2", text: "#33291c", accent: "#8a5a1f", secondary: "#c2703d" }
   ];

@@ -14,7 +14,7 @@ Free Windows beta. An independent project, not made by or affiliated with CORSAI
 
 ### What it does
 
-- **A Profile per game.** Theme, panel and settings switch when a game starts. Built in: World of Warcraft Forever, Battlefield and Fable. For any other game, open Settings > Appearance while it runs and choose **Create a Profile for <game>**. 16 themes.
+- **A Profile per game.** Theme, panel and settings switch when a game starts. Built in: World of Warcraft Forever, Battlefield and Fable. For any other game, open Settings > Appearance while it runs and choose **Create a Profile for <game>**. 19 themes.
 - **Gaming.** Your Steam library as a shelf of covers: tap to launch, with when you last played. While a game runs: FPS, GPU, CPU, RAM, network, mic mute, and volume per app, including a game/Discord balance. The FPS reading needs NVIDIA's FrameView SDK installed; everything else works without it.
 - **World of Warcraft Forever.** Your character, the quest log grouped by zone with progress, a large mic mute button, Apple Music play and skip, and a game/music or game/Discord volume balance. Character and quest data come from a small add-on in this repository (`addons/AuxoraCompanion`), copied into the game's AddOns folder.
 - **Claude Code watch.** A bar in the header shows when Claude Code is working, has finished, or is waiting for you, so you don't have to keep checking the terminal mid-game. One PowerShell script sets it up (`addons/ClaudeCode`).
@@ -29,7 +29,7 @@ PC players with a XENEON EDGE, or another touchscreen beside their monitor. It a
 
 Windows 10 version 1809 or newer, x64, with the Microsoft Edge WebView2 Evergreen Runtime. Download the setup EXE from [Releases](https://github.com/SilverFuel/xeneon-widgets/releases), check its SHA-256 and run it. The installer is unsigned, so Windows SmartScreen will warn you first. The full steps, including the checksum check, are under [Install And Uninstall Without Setup Questions](#install-and-uninstall-without-setup-questions). Problems and ideas go in [Issues](https://github.com/SilverFuel/xeneon-widgets/issues).
 
-![Settings > Appearance: 16 themes, Text size and display options](docs/screenshots/appearance.jpg)
+![Settings > Appearance: 19 themes, Text size and display options](docs/screenshots/appearance.jpg)
 
 ## Free Public Beta
 
