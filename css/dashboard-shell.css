@@ -605,3 +605,93 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
   }
 }
 
+/* Prism across the whole dashboard, not just its meters. Same conditions as above, all static:
+   - the stage behind everything is the picture itself, very faint: a warm red-orange core on the
+     left cooling through green to a blue ring on the right;
+   - cards are black glass with a hairline of the spectrum along their top edge;
+   - the selected menu item is the hot core: orange into gold with a soft glow;
+   - big readings get a faint glow in their own colour, and readings with a state (CPU, GPU,
+     Memory, Network) use the spectrum for it: green fine, amber busy, red too hot. FPS keeps the
+     accent. */
+@media not (forced-colors: active) {
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .dashboard-stage-shell {
+    background:
+      radial-gradient(ellipse 22% 48% at 6% 58%, rgba(255, 59, 47, 0.13), transparent 70%),
+      radial-gradient(ellipse 30% 66% at 22% 52%, rgba(255, 154, 31, 0.11), transparent 70%),
+      radial-gradient(ellipse 28% 80% at 46% 50%, rgba(62, 224, 122, 0.055), transparent 70%),
+      radial-gradient(ellipse 44% 96% at 80% 50%, rgba(77, 147, 255, 0.16), transparent 72%),
+      var(--theme-page);
+  }
+
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) {
+    --prism-rim: linear-gradient(90deg, transparent, rgba(77, 147, 255, 0.55) 12%, rgba(62, 224, 122, 0.45) 38%, rgba(255, 216, 74, 0.45) 58%, rgba(255, 154, 31, 0.55) 78%, rgba(255, 59, 47, 0.5) 92%, transparent) center top / 100% 1px no-repeat;
+    --prism-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 46%);
+  }
+
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.inline-card, .system-stat-card, .system-facts, .system-side-foot) {
+    background: var(--prism-rim), var(--prism-glass), rgba(var(--theme-surface-primary-rgb), 0.72);
+  }
+
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .system-health-card {
+    background: var(--prism-rim), var(--status-success-surface);
+  }
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .system-health-card[data-tone="warn"] {
+    background: var(--prism-rim), var(--status-warning-surface);
+  }
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .system-health-card[data-tone="danger"] {
+    background: var(--prism-rim), var(--status-danger-surface);
+  }
+
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-glance-hero {
+    border-color: rgba(255, 154, 31, 0.3);
+    background:
+      var(--prism-rim),
+      radial-gradient(ellipse 70% 90% at 0% 100%, rgba(255, 90, 31, 0.16), transparent 70%),
+      radial-gradient(ellipse 60% 80% at 100% 0%, rgba(77, 147, 255, 0.1), transparent 70%),
+      rgba(var(--theme-surface-primary-rgb), 0.72);
+  }
+
+  /* In-game tiles: the same glass, with the warm and hot tints kept for busy and too hot. */
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network) {
+    border-color: var(--theme-border);
+    background: var(--prism-rim), var(--prism-glass), rgba(var(--theme-surface-primary-rgb), 0.8);
+  }
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network).is-warn {
+    border-color: var(--status-warning-border);
+    background: var(--prism-rim), linear-gradient(135deg, rgba(255, 154, 31, 0.14), transparent 50%), rgba(var(--theme-surface-primary-rgb), 0.8);
+  }
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network).is-danger {
+    border-color: var(--status-danger-border);
+    background: var(--prism-rim), linear-gradient(135deg, rgba(255, 59, 47, 0.16), transparent 50%), rgba(var(--theme-surface-primary-rgb), 0.8);
+  }
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-good:not([data-game-focus-metric="main-fps"]) strong { color: var(--status-success-text); }
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-warn strong { color: var(--status-warning-text); }
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-danger strong { color: var(--status-danger-text); }
+
+  /* PC > Performance: fine is green, not the accent, so orange only ever means busy. */
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.system-stat-card[data-tone="good"] .system-stat-value, .system-health-card[data-tone="good"] strong) {
+    color: var(--status-success-text);
+  }
+
+  /* A faint glow in each big reading's own colour. */
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.system-stat-value, .game-focus-metric strong, .auxora-glance-clock) {
+    text-shadow: 0 0 28px color-mix(in srgb, currentColor 30%, transparent);
+  }
+
+  /* The selected menu item is the hot core of the picture. */
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-section-link.is-active {
+    border-color: rgba(255, 190, 90, 0.7);
+    background:
+      linear-gradient(90deg, var(--prism-spectrum)) left bottom / 100% 3px no-repeat,
+      linear-gradient(100deg, #ff8a1f, #ffb43a 60%, #ffd84a);
+    color: #000000;
+    box-shadow: 0 0 22px rgba(255, 138, 31, 0.32);
+  }
+
+  /* Tabs and other selected controls take the blue ring, so warm stays for the menu and warnings. */
+  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.auxora-panel-link, .auxora-mode-select).is-active {
+    border-color: rgba(77, 147, 255, 0.6);
+    background: rgba(77, 147, 255, 0.14);
+    box-shadow: inset 0 -2px 0 #7fb2ff, 0 0 16px rgba(77, 147, 255, 0.18);
+  }
+}
