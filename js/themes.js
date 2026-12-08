@@ -134,6 +134,30 @@
     { id: "rose", name: "Rose", scheme: "dark", page: "#1a0f16", surface: "#281722", text: "#f7e8ef", accent: "#fb7185", secondary: "#f0abfc" },
     { id: "slate", name: "Slate", scheme: "dark", page: "#11161b", surface: "#1b232b", text: "#e5eaf0", accent: "#8fb4d9", secondary: "#f0b86e" },
     { id: "mono", name: "Mono", scheme: "dark", page: "#0c0c0d", surface: "#18181a", text: "#f2f2f3", accent: "#e5e5e7", secondary: "#8e8e93" },
+    { id: "prism", name: "Prism", scheme: "dark", page: "#060608", surface: "#111116", text: "#f4f2ee", accent: "#ff9a1f", secondary: "#4d93ff",
+      // Prism takes its whole palette from one picture: a hot red-orange core inside rings that
+      // cool through yellow and green to blue. Borders and glows use the cool rings, so cards read
+      // as black glass rather than brown, and the three states use the spectrum: green is fine,
+      // amber is busy, red is too hot.
+      extra: {
+        "--theme-border": "rgba(150, 172, 214, 0.17)",
+        "--theme-border-strong": "rgba(77, 147, 255, 0.5)",
+        "--theme-ambient-primary": "rgba(77, 147, 255, 0.1)",
+        "--theme-ambient-secondary": "rgba(255, 122, 31, 0.08)",
+        "--theme-ambient-rim": "rgba(77, 147, 255, 0.13)",
+        "--theme-ambient-canvas-a": "#ff7a1f",
+        "--theme-ambient-canvas-b": "#4d93ff",
+        "--theme-ambient-canvas-c": "#3ee07a",
+        "--status-success-text": "#8ef0b4",
+        "--status-success-surface": "rgba(62, 224, 122, 0.1)",
+        "--status-success-border": "rgba(62, 224, 122, 0.46)",
+        "--status-warning-text": "#ffd27a",
+        "--status-warning-surface": "rgba(255, 154, 31, 0.12)",
+        "--status-warning-border": "rgba(255, 190, 90, 0.5)",
+        "--status-danger-text": "#ff9a8f",
+        "--status-danger-surface": "rgba(255, 59, 47, 0.13)",
+        "--status-danger-border": "rgba(255, 120, 110, 0.52)"
+      } },
     { id: "arctic", name: "Arctic", scheme: "light", page: "#f2f7fb", surface: "#ffffff", text: "#12283a", accent: "#0b6fa4", secondary: "#5b8def" },
     { id: "sand", name: "Sand", scheme: "light", page: "#f6f1e7", surface: "#fffaf2", text: "#33291c", accent: "#8a5a1f", secondary: "#c2703d" }
   ];
@@ -260,7 +284,7 @@
   }
 
   function tokensFor(theme) {
-    return theme.tokens ? theme.tokens : deriveTokens(theme);
+    return theme.tokens ? theme.tokens : Object.assign(deriveTokens(theme), theme.extra || {});
   }
 
   function normalizeId(value) {
