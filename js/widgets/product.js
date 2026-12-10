@@ -886,7 +886,7 @@
         '<span class="metric-label">' + escapeHtml(label) + '</span>' +
         (gauge === undefined
           ? '<span class="metric-value">' + escapeHtml(reading) + '</span>'
-          : '<span class="auxora-home-gauge"' + ring + '><span class="metric-value">' + escapeHtml(reading) + '</span></span>') +
+          : '<span class="auxora-home-gauge auxora-ring"' + ring + '><span class="metric-value">' + escapeHtml(reading) + '</span></span>') +
         '<span class="router-inline-copy">' + escapeHtml(detail) + '</span>' +
         '<span class="auxora-home-link__action">' + escapeHtml(action) + '</span></button>';
     }

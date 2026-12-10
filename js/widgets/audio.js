@@ -637,7 +637,9 @@
               (routeDevices.length > 2 ? '<button class="inline-button audio-output-change" type="button" data-action="outputs-open">Change output</button>' : '') +
             '</div>' +
             '<div class="audio-master-row">' +
-              '<strong>' + escapeHtml(Math.round(data.masterVolume) + "%") + '</strong>' +
+              // The ring only shows on the EDGE's wide Media screen (css/dashboard-shell.css, "Rings");
+              // elsewhere it is not drawn and the number sits beside the slider as before.
+              '<span class="audio-master-gauge auxora-ring" data-ring style="--home-gauge:' + Math.round(clamp(optionalNumber(data.masterVolume) || 0, 0, 100)) + '"><strong>' + escapeHtml(Math.round(data.masterVolume) + "%") + '</strong></span>' +
               '<input class="inline-range" type="range" min="0" max="100" aria-label="Master volume" value="' + Math.round(data.masterVolume) + '" data-action="master-volume">' +
               '<button class="inline-button audio-master-mute" type="button" data-action="master-mute">' + (data.muted ? "Unmute" : "Mute") + '</button>' +
             '</div>' +
@@ -1005,8 +1007,12 @@
 
       var row = target.parentNode;
       var valueNode = row ? row.querySelector("strong") : null;
+      var ringNode = row ? row.querySelector("[data-ring]") : null;
       if (valueNode) {
         valueNode.textContent = Math.round(optionalNumber(target.value) || 0) + "%";
+      }
+      if (ringNode) {
+        ringNode.style.setProperty("--home-gauge", String(Math.round(clamp(optionalNumber(target.value) || 0, 0, 100))));
       }
     });
 

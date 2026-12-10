@@ -793,78 +793,97 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
   --status-danger-border: rgba(255, 120, 110, 0.46);
 }
 
-/* Home rings. On the EDGE's wide Home, the CPU, Network and GPU cards draw their reading inside a
-   270 degree ring that fills with the value, so the card's empty middle carries the reading.
-   Cost: one static gradient per card. It repaints only when a reading changes (every 30 seconds
-   at most) or once as it fills on arrival; nothing loops. Elsewhere the ring is not drawn and the
-   card is exactly as before. */
+/* Rings. A reading drawn inside a 270 degree ring that fills with its value (0 to 100 in
+   --home-gauge), so a card's empty middle carries the reading. Used on the EDGE's wide screens:
+   Home's CPU, Network and GPU cards, and the Media output volume. Everywhere else the ring is off:
+   the element steps out of the layout (display: contents) and draws nothing, so the card is
+   exactly as before.
+   Cost: one static gradient per ring. It repaints only when its value changes (a reading every 30
+   seconds at most, or a volume drag) and once as it fills on arrival; nothing loops. */
 @property --home-gauge {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
 
-.auxora-home-gauge { display: contents; }
+.auxora-ring { display: contents; }
+.auxora-ring::before,
+.auxora-ring::after { content: none; }
 
+/* Where a ring is on, its context sets display: grid and content on both pseudo-elements; the rest
+   of how a ring looks lives here. */
+.auxora-ring {
+  --home-gauge-spectrum: var(--theme-accent-secondary, var(--theme-accent)) 0deg, var(--theme-accent) 270deg;
+  --home-gauge-stroke: 16px;
+  position: relative;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 1;
+  container-type: size;
+  transition: --home-gauge 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: auxora-home-gauge-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.auxora-ring::before,
+.auxora-ring::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* The ring: the spectrum along the whole arc, with the part above the value covered by the card's
+   own colour, leaving a faint track. The mask cuts it to a ring. */
+.auxora-ring::before {
+  background:
+    conic-gradient(from 225deg, transparent 0deg calc(var(--home-gauge) * 2.7deg), rgba(var(--theme-surface-primary-rgb), 0.86) calc(var(--home-gauge) * 2.7deg) 270deg, transparent 270deg),
+    conic-gradient(from 225deg, var(--home-gauge-spectrum), transparent 270deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 1px), #000 calc(100% - var(--home-gauge-stroke)));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 1px), #000 calc(100% - var(--home-gauge-stroke)));
+}
+
+/* A soft haze just inside the filled part, drawn with a feathered mask rather than a blur filter. */
+.auxora-ring::after {
+  opacity: 0.32;
+  background: conic-gradient(from 225deg, var(--home-gauge-spectrum), transparent 270deg);
+  -webkit-mask:
+    conic-gradient(from 225deg, #000 0deg calc(var(--home-gauge) * 2.7deg), transparent calc(var(--home-gauge) * 2.7deg)),
+    radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 26px), #000 calc(100% - var(--home-gauge-stroke)), transparent calc(100% - var(--home-gauge-stroke) + 1px));
+  -webkit-mask-composite: source-in;
+  mask:
+    conic-gradient(from 225deg, #000 0deg calc(var(--home-gauge) * 2.7deg), transparent calc(var(--home-gauge) * 2.7deg)),
+    radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 26px), #000 calc(100% - var(--home-gauge-stroke)), transparent calc(100% - var(--home-gauge-stroke) + 1px));
+  mask-composite: intersect;
+}
+
+/* The reading sits in the middle and scales with the ring, so "14 ms" always fits. */
+.auxora-ring > * {
+  position: relative;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@keyframes auxora-home-gauge-in {
+  from { --home-gauge: 0; }
+}
+
+/* Home, on the EDGE. */
 @media (min-width: 1800px) and (min-height: 600px) {
   body[data-active-widget-id="home"] .auxora-home-link[data-home-card] { gap: 6px; }
 
   body[data-active-widget-id="home"] .auxora-home-gauge {
-    --home-gauge-spectrum: var(--theme-accent-secondary, var(--theme-accent)) 0deg, var(--theme-accent) 270deg;
-    --home-gauge-stroke: 16px;
-    position: relative;
     display: grid;
     flex: 1 1 0;
-    place-items: center;
-    align-self: center;
-    min-height: 0;
-    max-width: 100%;
-    aspect-ratio: 1;
-    container-type: size;
-    transition: --home-gauge 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
-    animation: auxora-home-gauge-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  /* The ring: the spectrum along the whole arc, with the part above the reading covered by the
-     card's own colour, leaving a faint track. The mask cuts it to a ring. */
   body[data-active-widget-id="home"] .auxora-home-gauge::before,
-  body[data-active-widget-id="home"] .auxora-home-gauge::after {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    content: "";
-    pointer-events: none;
-  }
+  body[data-active-widget-id="home"] .auxora-home-gauge::after { content: ""; }
 
-  body[data-active-widget-id="home"] .auxora-home-gauge::before {
-    background:
-      conic-gradient(from 225deg, transparent 0deg calc(var(--home-gauge) * 2.7deg), rgba(var(--theme-surface-primary-rgb), 0.86) calc(var(--home-gauge) * 2.7deg) 270deg, transparent 270deg),
-      conic-gradient(from 225deg, var(--home-gauge-spectrum), transparent 270deg);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 1px), #000 calc(100% - var(--home-gauge-stroke)));
-    mask: radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 1px), #000 calc(100% - var(--home-gauge-stroke)));
-  }
-
-  /* A soft haze just inside the filled part of the ring, drawn with a feathered mask rather than a
-     blur filter. */
-  body[data-active-widget-id="home"] .auxora-home-gauge::after {
-    opacity: 0.32;
-    background: conic-gradient(from 225deg, var(--home-gauge-spectrum), transparent 270deg);
-    -webkit-mask:
-      conic-gradient(from 225deg, #000 0deg calc(var(--home-gauge) * 2.7deg), transparent calc(var(--home-gauge) * 2.7deg)),
-      radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 26px), #000 calc(100% - var(--home-gauge-stroke)), transparent calc(100% - var(--home-gauge-stroke) + 1px));
-    -webkit-mask-composite: source-in;
-    mask:
-      conic-gradient(from 225deg, #000 0deg calc(var(--home-gauge) * 2.7deg), transparent calc(var(--home-gauge) * 2.7deg)),
-      radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 26px), #000 calc(100% - var(--home-gauge-stroke)), transparent calc(100% - var(--home-gauge-stroke) + 1px));
-    mask-composite: intersect;
-  }
-
-  /* The reading sits in the middle of the ring and scales with it, so "14 ms" always fits. */
   body[data-active-widget-id="home"] .auxora-home-gauge .metric-value {
-    position: relative;
     font-size: clamp(44px, 27cqmin, 96px);
-    line-height: 1;
-    white-space: nowrap;
   }
 
   body[data-active-widget-id="home"] .auxora-home-link[data-home-card] .router-inline-copy {
@@ -877,14 +896,44 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
   }
 }
 
-@keyframes auxora-home-gauge-in {
-  from { --home-gauge: 0; }
+/* Media's output card, on the EDGE (the same size range as the EDGE layout in audio.css): the
+   volume ring fills the card's middle, with the slider and Mute under it. Dragging the slider
+   moves the ring with it. */
+@media (min-width: 2000px) and (min-height: 663px) and (max-height: 760px) {
+  .audio-command-grid .audio-master-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .audio-command-grid .audio-master-card > .audio-master-row {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    row-gap: 14px;
+  }
+
+  .audio-command-grid .audio-master-gauge {
+    --home-gauge-stroke: 14px;
+    display: grid;
+    grid-column: 1 / -1;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .audio-command-grid .audio-master-gauge::before,
+  .audio-command-grid .audio-master-gauge::after { content: ""; }
+
+  .audio-command-grid .audio-master-card .audio-master-row .audio-master-gauge strong {
+    font-size: clamp(40px, 26cqmin, 84px);
+  }
 }
 
-/* Prism draws the ring in its own spectrum: blue when idle, through green and yellow, to red when
-   flat out. Network uses the same scale for delay. */
+/* Prism draws rings in its own spectrum: blue when idle or quiet, through green and yellow, to red
+   when flat out or loud. Network uses the same scale for delay. */
 @media not (forced-colors: active) {
-  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-home-gauge {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-ring {
     --home-gauge-spectrum: #4d93ff 0deg, #3ee07a 92deg, #ffd84a 157deg, #ff9a1f 211deg, #ff3b2f 270deg;
   }
 }
@@ -906,7 +955,7 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
 :is(.auxora-home-link, .auxora-home-game):active { transform: scale(0.98); }
 :is(.auxora-section-link, .inline-button, .control-button):active { transform: scale(0.96); }
 
-body.dashboard-native-page--motion-off :is(.auxora-home-gauge, .router-inline-widget.is-arriving *),
+body.dashboard-native-page--motion-off :is(.auxora-ring, .router-inline-widget.is-arriving *),
 body.dashboard-native-page--motion-off :is(.auxora-home-link, .auxora-home-game, .auxora-section-link, .inline-button, .control-button):active {
   animation: none;
   transition: none;
@@ -914,16 +963,16 @@ body.dashboard-native-page--motion-off :is(.auxora-home-link, .auxora-home-game,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auxora-home-gauge, .router-inline-widget.is-arriving * { animation: none; transition: none; }
+  .auxora-ring, .router-inline-widget.is-arriving * { animation: none; transition: none; }
   :is(.auxora-home-link, .auxora-home-game, .auxora-section-link, .inline-button, .control-button):active { transform: none; }
 }
 
 @media (forced-colors: active) {
-  body[data-active-widget-id="home"] .auxora-home-gauge::before,
-  body[data-active-widget-id="home"] .auxora-home-gauge::after { display: none; }
+  .auxora-ring::before,
+  .auxora-ring::after { display: none; }
 }
 
-body.dashboard-native-page--readability-high-contrast .auxora-home-gauge::after { display: none; }
+body.dashboard-native-page--readability-high-contrast .auxora-ring::after { display: none; }
 
 /* Prism's game tile with no cover art: the picture's hot core inside cooler rings, behind the
    game's initials, instead of a flat dark square. */
@@ -948,4 +997,34 @@ body.dashboard-native-page--readability-high-contrast .auxora-home-gauge::after 
 body.dashboard-native-page--motion-low .dashboard-stage-shell::before,
 body.dashboard-native-page--motion-low .dashboard-ambient-layer {
   animation: none;
+}
+
+/* Media, playing now. With one song card there is nothing to browse, so the "Now playing · 1 of 1"
+   badge over the art goes; the title, artist and "Playing" already sit beside it. */
+.audio-playback-card .audio-album-carousel.is-single .audio-album-carousel__position { display: none; }
+
+/* Prism: a song with no cover shows the picture alone. The title and artist it used to repeat
+   inside the art are already beside it in larger text. */
+@media not (forced-colors: active) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .audio-playback-card .audio-album-cover__placeholder > * {
+    visibility: hidden;
+  }
+}
+
+/* Prism on PC > Performance: the two-minute bars fill cool to hot from the bottom of the chart,
+   so a bar shows the part of the spectrum its value reaches, and the chart reads like the meters.
+   Static: the bars already redraw when a new reading arrives, nothing more. */
+@media not (forced-colors: active) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-trend {
+    container-type: size;
+  }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-trend span:not(.is-empty) {
+    border-radius: 4px 4px 1px 1px;
+    background: linear-gradient(0deg, #4d93ff, #3ee07a 34%, #ffd84a 58%, #ff9a1f 78%, #ff3b2f) left bottom / 100% 100cqh no-repeat;
+    opacity: 0.9;
+  }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-trend span:not(.is-empty):last-child {
+    opacity: 1;
+    box-shadow: 0 0 14px rgba(255, 154, 31, 0.35);
+  }
 }
