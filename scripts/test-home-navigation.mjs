@@ -9,7 +9,7 @@ const home = product.slice(product.indexOf("  function mountAuxoraHomeWidget("),
 const setupSource = dashboard.slice(dashboard.indexOf("  function openSetupSection("), dashboard.indexOf("  function buildInlineWidgetEnv("));
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-function homeHarness() {
+function homeHarness(overrides = {}) {
   const container = { html: "" }, document = {}, window = { setTimeout, clearTimeout };
   const events = new Map(), calls = [], selections = [], receipts = [];
   let resolveAction, rejectAction;
@@ -18,7 +18,8 @@ function homeHarness() {
     "/api/scenes": { activeScene: { id: "scene-work", name: "Work" } },
     "/api/system": { cpu: null, ram: null }, "/api/network": { ping: null },
     "/api/calendar": { configured: false, entries: [] },
-    "/api/action-chains": { chains: [{ id: "focus", name: "Focus", description: "Work Profile and quiet notifications" }] }
+    "/api/action-chains": { chains: [{ id: "focus", name: "Focus", description: "Work Profile and quiet notifications" }] },
+    ...overrides
   };
   const context = {
     document, window, Date, Promise, Set,
@@ -43,7 +44,7 @@ function homeHarness() {
 }
 
 test("Home cards are labeled native buttons and open their matching panels", async () => {
-  const h = homeHarness(); await settle();
+  const h = homeHarness({ "/api/calendar": { configured: true, entries: [] } }); await settle();
   for (const [label, id] of [["View performance", "system"], ["Open Network", "network"], ["Open Calendar", "calendar"]]) {
     assert.match(h.container.html, new RegExp(`data-home-open="${id}"[\\s\\S]*?${label}`));
     h.click("data-home-open", id);
@@ -54,9 +55,30 @@ test("Home cards are labeled native buttons and open their matching panels", asy
   assert.match(h.container.html, /Memory Used/);
   assert.match(h.container.html, /<details[^>]*data-ui-key="home-setups"/);
   assert.doesNotMatch(h.container.html, /<details[^>]*\sopen(?:[\s=>])/);
-  assert.match(h.container.html, /Not connected/);
+  assert.match(h.container.html, /Next event/);
   assert.doesNotMatch(h.container.html, /metric-value">0%/);
   h.controller.destroy();
+});
+
+test("Without a calendar, the third Home card is the graphics card, not a setup reminder", async () => {
+  const h = homeHarness({ "/api/system": { cpu: 46, ram: 58, gpu: 91, gpuTemp: 72 } }); await settle();
+  assert.doesNotMatch(h.container.html, /Next event|Open Calendar|Not connected/);
+  assert.match(h.container.html, /data-home-card="gpu"[\s\S]*?91%[\s\S]*?Graphics · 72°C[\s\S]*?View graphics/);
+  h.click("data-home-open", "system");
+  assert.deepEqual(h.selections.at(-1), ["system", true]);
+  h.controller.destroy();
+});
+
+test("Home rings carry each reading, clamped, and an empty ring when there is no reading", async () => {
+  const h = homeHarness({ "/api/system": { cpu: 46, ram: 58, gpu: 140 }, "/api/network": { ping: 300 } }); await settle();
+  assert.match(h.container.html, /data-home-card="cpu"[\s\S]*?--home-gauge:46"/);
+  assert.match(h.container.html, /data-home-card="network"[\s\S]*?--home-gauge:100"/, "150 ms or more is a full ring");
+  assert.match(h.container.html, /data-home-card="gpu"[\s\S]*?--home-gauge:100"/, "a reading over 100 is a full ring, not more");
+  h.controller.destroy();
+  const empty = homeHarness(); await settle();
+  assert.match(empty.container.html, /data-home-card="cpu"[\s\S]*?--home-gauge:0"/);
+  assert.doesNotMatch(empty.container.html, /NaN/);
+  empty.controller.destroy();
 });
 
 test("One-tap setup blocks repeated input, applies its receipt once, and displays completion", async () => {

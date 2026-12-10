@@ -1028,7 +1028,7 @@ async function validateHomeRefreshStability(cdp) {
   });
   const result = evaluation.result?.value || {};
   assert(result.ready, `Home refresh stability fixture did not initialize: ${JSON.stringify(result)}`);
-  assert(result.destinations.join("|") === "system|network|calendar", "Home cards must retain their Performance, Network, and Calendar destinations");
+  assert(["system|network|calendar", "system|network|system"].includes(result.destinations.join("|")), "Home cards must retain their Performance and Network destinations, then Calendar when one is connected or the graphics card when not");
   assert(result.mountPreserved && result.shellPreserved && result.cardsPreserved && result.buttonsPreserved, `Home polling replaced stable UI nodes: ${JSON.stringify(result)}`);
   assert(result.focusPreserved, `Home polling stole keyboard focus: ${JSON.stringify(result)}`);
   assert(!result.fatal, `Home polling created a fatal dashboard state: ${JSON.stringify(result)}`);
