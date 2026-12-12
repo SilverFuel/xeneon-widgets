@@ -974,17 +974,19 @@ body.dashboard-native-page--motion-off :is(.auxora-home-link, .auxora-home-game,
 
 body.dashboard-native-page--readability-high-contrast .auxora-ring::after { display: none; }
 
-/* Prism's game tile with no cover art: the picture's hot core inside cooler rings, behind the
-   game's initials, instead of a flat dark square. */
+/* Prism's game tiles with no cover art (the in-game tile, the Gaming shelf, the game face, and the
+   small covers on Home): the picture's hot core inside cooler rings, behind the game's initials,
+   instead of a flat square. Games outside Steam, World of Warcraft among them, have no cover on
+   the PC, so this is what they show. */
 @media not (forced-colors: active) {
-  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .game-focus-emblem:not(:has(img)) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-emblem, .game-mode-steam-art, .game-face-art, .game-cover):not(:has(img)) {
     background:
       radial-gradient(circle at 50% 50%, rgba(255, 216, 74, 0.32), rgba(255, 122, 31, 0.24) 18%, rgba(255, 59, 47, 0.12) 32%, transparent 44%),
       radial-gradient(circle at 50% 50%, transparent 52%, rgba(62, 224, 122, 0.16) 58%, rgba(77, 147, 255, 0.34) 66%, rgba(77, 147, 255, 0.08) 74%, transparent 80%),
       #050507;
     border-color: rgba(77, 147, 255, 0.32);
   }
-  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .game-focus-emblem:not(:has(img)) span {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-emblem, .game-mode-steam-art, .game-face-art, .game-cover):not(:has(img)) > :is(span, b) {
     color: #fff4dc;
     text-shadow: 0 0 22px rgba(255, 138, 31, 0.7), 0 0 4px rgba(255, 216, 74, 0.6);
   }
@@ -1027,4 +1029,56 @@ body.dashboard-native-page--motion-low .dashboard-ambient-layer {
     opacity: 1;
     box-shadow: 0 0 14px rgba(255, 154, 31, 0.35);
   }
+}
+
+/* Theme swatches as tiny dashboards. Each chip shows the theme's page with one of its cards on it
+   (surface colour, a line of its text colour, the accent along the top) and an accent-to-secondary
+   pill beside it, so a theme can be judged before tapping it. Static backgrounds only. */
+.product-swatch__chip {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-swatch__chip::before,
+.product-swatch__chip::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.product-swatch__chip::before {
+  top: 22%;
+  bottom: 30%;
+  left: 7%;
+  width: 50%;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, var(--swatch-a), var(--swatch-a)) left top / 100% 2px no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--swatch-text) 70%, transparent), color-mix(in srgb, var(--swatch-text) 70%, transparent)) 10% 62% / 46% 3px no-repeat,
+    var(--swatch-surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--swatch-text) 12%, transparent);
+}
+
+.product-swatch__chip::after {
+  top: 30%;
+  right: 7%;
+  width: 26%;
+  height: 22%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--swatch-a), var(--swatch-b));
+}
+
+/* On the EDGE the chips grow into the room the settings panel leaves, as long as Appearance still
+   fits one screen: always at Normal text, and at Large and Extra large unless a running game adds
+   its "Create a Profile for" row. Measured at 2048 and 2560 wide. */
+@media (min-width: 2000px) and (min-height: 600px) {
+  :root[data-text-size="normal"] body[data-active-widget-id="theme-studio"] .product-theme-grid .product-swatch__chip,
+  body[data-active-widget-id="theme-studio"] .product-theme-picker:not(:has(.product-game-profile)) .product-theme-grid .product-swatch__chip {
+    height: 56px;
+  }
+}
+
+@media (forced-colors: active) {
+  .product-swatch__chip::before,
+  .product-swatch__chip::after { display: none; }
 }

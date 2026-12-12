@@ -89,7 +89,7 @@
           themes.map(function (theme) {
             return '' +
               '<button class="product-swatch' + (theme.id === activeTheme ? " is-selected" : "") + '" type="button" role="radio" aria-checked="' + (theme.id === activeTheme ? "true" : "false") + '" aria-pressed="' + (theme.id === activeTheme ? "true" : "false") + '" data-theme="' + escapeHtml(theme.id) + '">' +
-                '<span class="product-swatch__chip" style="--swatch-bg:' + escapeHtml(theme.page || "var(--theme-surface-elevated)") + ';--swatch-a:' + escapeHtml(theme.accent || "#2b4d7d") + ';--swatch-b:' + escapeHtml(theme.secondary || theme.accent || "#2b4d7d") + '"></span>' +
+                '<span class="product-swatch__chip" style="--swatch-bg:' + escapeHtml(theme.page || "var(--theme-surface-elevated)") + ';--swatch-a:' + escapeHtml(theme.accent || "#2b4d7d") + ';--swatch-b:' + escapeHtml(theme.secondary || theme.accent || "#2b4d7d") + ';--swatch-surface:' + escapeHtml(theme.surface || theme.page || "var(--theme-surface-elevated)") + ';--swatch-text:' + escapeHtml(theme.text || "var(--theme-text)") + '"></span>' +
                 '<strong>' + escapeHtml(theme.name) + '</strong>' +
               '</button>';
           }).join("") +
