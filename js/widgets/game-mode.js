@@ -952,7 +952,8 @@
         '</div>' +
         '<div class="game-mode-ended-stats">' +
           '<div><span>Duration</span><strong>' + escapeHtml(formatDurationMs(lastGame.sessionDurationMs)) + '</strong></div>' +
-          '<div><span>Ended</span><strong>' + escapeHtml(formatAge(activity.lastEndedAt)) + '</strong></div>' +
+          // Without an end time there is nothing to say, so no "Ended --".
+          (activity.lastEndedAt ? '<div><span>Ended</span><strong>' + escapeHtml(formatAge(activity.lastEndedAt)) + '</strong></div>' : '') +
         '</div>' +
       '</article>';
   }

@@ -3890,6 +3890,21 @@
     };
   }
 
+  // A new screen lifts its cards in once (css/dashboard-shell.css, "Arrivals"). The class comes
+  // off after the last card lands, so a later refresh of the same screen never replays it.
+  var inlineArrivalTimer = 0;
+  function playInlineArrival() {
+    window.clearTimeout(inlineArrivalTimer);
+    inlineViewerNode.classList.remove("is-arriving");
+    inlineViewerNode.classList.add("is-arriving");
+    inlineArrivalTimer = window.setTimeout(function () {
+      inlineArrivalTimer = 0;
+      if (inlineViewerNode) {
+        inlineViewerNode.classList.remove("is-arriving");
+      }
+    }, 700);
+  }
+
   function showInlineWidget(widget, reloadView) {
     if (!inlineViewerNode) {
       return;
@@ -3904,10 +3919,14 @@
     emptyNode.classList.add("is-hidden");
 
     if (shouldRemount) {
+      var arriving = activeInlineWidgetId !== widget.id;
       clearInlineWidget();
       generation = widgetErrorGeneration;
       inlineViewerNode.classList.remove("is-hidden");
       inlineViewerNode.scrollTop = 0;
+      if (arriving) {
+        playInlineArrival();
+      }
 
       if (!window.InlineWidgets || typeof window.InlineWidgets.mountWidget !== "function") {
         showFrameEmpty(

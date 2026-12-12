@@ -563,33 +563,34 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
    - the selected side menu item has a spectrum underline, and a thin spectrum line runs under
      the header on every screen;
    - the Auxora mark is a spectrum.
-   Only in the standard variant, not Night, not the high-contrast Readability option, and not in
+   In both the standard and Night variants (Night keeps the black and the spectrum and is only
+   dimmer, see "Prism at night" below), not the high-contrast Readability option, and not in
    Windows high contrast (forced colors). Nothing here moves. */
 @media not (forced-colors: active) {
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) {
     --prism-spectrum: #4d93ff, #3ee07a 34%, #ffd84a 58%, #ff9a1f 78%, #ff3b2f;
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.progress-track, .inline-progress, .game-focus-metric i, .game-focus-hud__item i, .game-focus-progress, .game-mode-progress) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.progress-track, .inline-progress, .game-focus-metric i, .game-focus-hud__item i, .game-focus-progress, .game-mode-progress) {
     container-type: inline-size;
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.progress-track, .game-focus-progress, .game-mode-progress) > span,
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .inline-progress > .inline-progress__bar,
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric i::after,
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-hud__item i::after {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.progress-track, .game-focus-progress, .game-mode-progress) > span,
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .inline-progress > .inline-progress__bar,
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric i::after,
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .game-focus-hud__item i::after {
     background: linear-gradient(90deg, var(--prism-spectrum)) left / 100cqi 100% no-repeat;
   }
 
   /* A 3px spectrum underline on the selected menu item, inside its own fill, so nothing moves. */
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-section-link.is-active {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-section-link.is-active {
     background:
       linear-gradient(90deg, var(--prism-spectrum)) left bottom / 100% 3px no-repeat,
       var(--theme-section-selected);
   }
 
   /* A thin spectrum line under the header on every screen. */
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .router-viewer__header::after {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .router-viewer__header::after {
     content: "";
     position: absolute;
     left: 0;
@@ -602,7 +603,7 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
     pointer-events: none;
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-brand__mark {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-brand__mark {
     background: linear-gradient(135deg, #ff3b2f, #ff9a1f 30%, #ffd84a 50%, #3ee07a 70%, #4d93ff);
   }
 }
@@ -616,7 +617,7 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
      Memory, Network) use the spectrum for it: green fine, amber busy, red too hot. FPS keeps the
      accent. */
 @media not (forced-colors: active) {
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .dashboard-stage-shell {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .dashboard-stage-shell {
     background:
       radial-gradient(ellipse 22% 48% at 6% 58%, rgba(255, 59, 47, 0.13), transparent 70%),
       radial-gradient(ellipse 30% 66% at 22% 52%, rgba(255, 154, 31, 0.11), transparent 70%),
@@ -625,26 +626,26 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
       var(--theme-page);
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) {
     --prism-rim: linear-gradient(90deg, transparent, rgba(77, 147, 255, 0.55) 12%, rgba(62, 224, 122, 0.45) 38%, rgba(255, 216, 74, 0.45) 58%, rgba(255, 154, 31, 0.55) 78%, rgba(255, 59, 47, 0.5) 92%, transparent) center top / 100% 1px no-repeat;
     --prism-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 46%);
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.inline-card, .system-stat-card, .system-facts, .system-side-foot) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.inline-card, .system-stat-card, .system-facts, .system-side-foot) {
     background: var(--prism-rim), var(--prism-glass), rgba(var(--theme-surface-primary-rgb), 0.72);
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .system-health-card {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-health-card {
     background: var(--prism-rim), var(--status-success-surface);
   }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .system-health-card[data-tone="warn"] {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-health-card[data-tone="warn"] {
     background: var(--prism-rim), var(--status-warning-surface);
   }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .system-health-card[data-tone="danger"] {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-health-card[data-tone="danger"] {
     background: var(--prism-rim), var(--status-danger-surface);
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-glance-hero {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-glance-hero {
     border-color: rgba(255, 154, 31, 0.3);
     background:
       var(--prism-rim),
@@ -654,34 +655,34 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
   }
 
   /* In-game tiles: the same glass, with the warm and hot tints kept for busy and too hot. */
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network) {
     border-color: var(--theme-border);
     background: var(--prism-rim), var(--prism-glass), rgba(var(--theme-surface-primary-rgb), 0.8);
   }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network).is-warn {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network).is-warn {
     border-color: var(--status-warning-border);
     background: var(--prism-rim), linear-gradient(135deg, rgba(255, 154, 31, 0.14), transparent 50%), rgba(var(--theme-surface-primary-rgb), 0.8);
   }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network).is-danger {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-metric, .game-focus-audio, .game-focus-mic-panel, .game-focus-network).is-danger {
     border-color: var(--status-danger-border);
     background: var(--prism-rim), linear-gradient(135deg, rgba(255, 59, 47, 0.16), transparent 50%), rgba(var(--theme-surface-primary-rgb), 0.8);
   }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-good:not([data-game-focus-metric="main-fps"]) strong { color: var(--status-success-text); }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-warn strong { color: var(--status-warning-text); }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-danger strong { color: var(--status-danger-text); }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-good:not([data-game-focus-metric="main-fps"]) strong { color: var(--status-success-text); }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-warn strong { color: var(--status-warning-text); }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .game-focus-metric.is-danger strong { color: var(--status-danger-text); }
 
   /* PC > Performance: fine is green, not the accent, so orange only ever means busy. */
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.system-stat-card[data-tone="good"] .system-stat-value, .system-health-card[data-tone="good"] strong) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.system-stat-card[data-tone="good"] .system-stat-value, .system-health-card[data-tone="good"] strong) {
     color: var(--status-success-text);
   }
 
   /* A faint glow in each big reading's own colour. */
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.system-stat-value, .game-focus-metric strong, .auxora-glance-clock) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.system-stat-value, .game-focus-metric strong, .auxora-glance-clock) {
     text-shadow: 0 0 28px color-mix(in srgb, currentColor 30%, transparent);
   }
 
   /* The selected menu item is the hot core of the picture. */
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-section-link.is-active {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-section-link.is-active {
     border-color: rgba(255, 190, 90, 0.7);
     background:
       linear-gradient(90deg, var(--prism-spectrum)) left bottom / 100% 3px no-repeat,
@@ -691,7 +692,7 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
   }
 
   /* Tabs and other selected controls take the blue ring, so warm stays for the menu and warnings. */
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) :is(.auxora-panel-link, .auxora-mode-select).is-active {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.auxora-panel-link, .auxora-mode-select).is-active {
     border-color: rgba(77, 147, 255, 0.6);
     background: rgba(77, 147, 255, 0.14);
     box-shadow: inset 0 -2px 0 #7fb2ff, 0 0 16px rgba(77, 147, 255, 0.18);
@@ -703,7 +704,7 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
    - an album with no cover shows the picture's shape: a hot core inside cooler rings;
    - the Auxora mark sits in a thin spectrum ring, and the brand underline is the spectrum. */
 @media not (forced-colors: active) {
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .xn-slider::-webkit-slider-runnable-track {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .xn-slider::-webkit-slider-runnable-track {
     background-image:
       linear-gradient(90deg, transparent var(--xn-fill), var(--xn-slider-track-bg) var(--xn-fill)),
       linear-gradient(90deg, var(--prism-spectrum));
@@ -711,7 +712,7 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
     background-size: 100% 100%, 100% 100%;
     animation: none;
   }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .xn-slider::-moz-range-track {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .xn-slider::-moz-range-track {
     background-image:
       linear-gradient(90deg, transparent var(--xn-fill), var(--xn-slider-track-bg) var(--xn-fill)),
       linear-gradient(90deg, var(--prism-spectrum));
@@ -719,11 +720,11 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
     background-size: 100% 100%, 100% 100%;
     animation: none;
   }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .xn-slider { --xn-slider-track-bg: #1a1a21; --xn-slider-track-border: var(--theme-border); }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .xn-slider::-webkit-slider-thumb { border-color: #ffffff; background: #f4f2ee; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.5); }
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .xn-slider::-moz-range-thumb { border-color: #ffffff; background: #f4f2ee; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.5); }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .xn-slider { --xn-slider-track-bg: #1a1a21; --xn-slider-track-border: var(--theme-border); }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .xn-slider::-webkit-slider-thumb { border-color: #ffffff; background: #f4f2ee; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.5); }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .xn-slider::-moz-range-thumb { border-color: #ffffff; background: #f4f2ee; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.5); }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .audio-album-cover__placeholder {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .audio-album-cover__placeholder {
     background:
       radial-gradient(ellipse 9% 7% at 24% 50%, #fff3c4, #ffb43a 45%, transparent 100%),
       radial-gradient(ellipse 16% 14% at 27% 50%, rgba(255, 70, 31, 0.85), transparent 75%),
@@ -735,14 +736,14 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-brand__mark {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-brand__mark {
     box-sizing: border-box;
     padding: 2px;
     background: conic-gradient(from 200deg, #ff3b2f, #ff9a1f, #ffd84a, #3ee07a, #4d93ff, #ff3b2f);
     box-shadow: 0 0 18px rgba(255, 138, 31, 0.28), 0 0 26px rgba(77, 147, 255, 0.18);
   }
 
-  html[data-theme="prism"]:not([data-theme-variant="night"]) body:not(.dashboard-native-page--readability-high-contrast) .auxora-brand::after {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-brand::after {
     background: linear-gradient(90deg, var(--prism-spectrum));
   }
 }
@@ -756,4 +757,328 @@ body.dashboard-native-page--motion-off :is(.auxora-claude-chip[data-state="waiti
       radial-gradient(ellipse 50% 120% at 30% 40%, rgba(77, 147, 255, 0.22), transparent 70%),
       #060608;
   }
+}
+
+/* Prism at night. The Night variant used to swap Prism for the shared navy palette after 10 PM,
+   which is when most gaming happens. Prism keeps its black and its spectrum at night; it is only a
+   little dimmer, and Night's other rules (no ambient motion, shorter glows) still apply. */
+:root[data-theme="prism"][data-theme-variant="night"] {
+  --theme-page: #040405;
+  --theme-surface-primary: #0e0e12;
+  --theme-surface-secondary: #0a0a0d;
+  --theme-surface-elevated: #1c1c21;
+  --theme-surface-primary-rgb: 14, 14, 18;
+  --theme-surface-secondary-rgb: 10, 10, 13;
+  --theme-surface-elevated-rgb: 28, 28, 33;
+  --theme-surface-muted: rgba(235, 232, 227, 0.04);
+  --theme-text: #ebe8e3;
+  --theme-text-muted: #a9a6a1;
+  --theme-border: rgba(150, 172, 214, 0.15);
+  --theme-border-strong: rgba(77, 147, 255, 0.42);
+  --theme-accent-text: #ff9a1f;
+  --theme-focus-ring: #ff9a1f;
+  --theme-hover-surface: rgba(235, 232, 227, 0.06);
+  --theme-ambient-primary: rgba(77, 147, 255, 0.07);
+  --theme-ambient-secondary: rgba(255, 122, 31, 0.05);
+  --theme-ambient-rim: rgba(77, 147, 255, 0.09);
+  --theme-vignette: rgba(0, 0, 0, 0.6);
+  --status-success-text: #8ef0b4;
+  --status-success-surface: rgba(62, 224, 122, 0.08);
+  --status-success-border: rgba(62, 224, 122, 0.4);
+  --status-warning-text: #ffd27a;
+  --status-warning-surface: rgba(255, 154, 31, 0.1);
+  --status-warning-border: rgba(255, 190, 90, 0.44);
+  --status-danger-text: #ff9a8f;
+  --status-danger-surface: rgba(255, 59, 47, 0.11);
+  --status-danger-border: rgba(255, 120, 110, 0.46);
+}
+
+/* Rings. A reading drawn inside a 270 degree ring that fills with its value (0 to 100 in
+   --home-gauge), so a card's empty middle carries the reading. Used on the EDGE's wide screens:
+   Home's CPU, Network and GPU cards, and the Media output volume. Everywhere else the ring is off:
+   the element steps out of the layout (display: contents) and draws nothing, so the card is
+   exactly as before.
+   Cost: one static gradient per ring. It repaints only when its value changes (a reading every 30
+   seconds at most, or a volume drag) and once as it fills on arrival; nothing loops. */
+@property --home-gauge {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.auxora-ring { display: contents; }
+.auxora-ring::before,
+.auxora-ring::after { content: none; }
+
+/* Where a ring is on, its context sets display: grid and content on both pseudo-elements; the rest
+   of how a ring looks lives here. */
+.auxora-ring {
+  --home-gauge-spectrum: var(--theme-accent-secondary, var(--theme-accent)) 0deg, var(--theme-accent) 270deg;
+  --home-gauge-stroke: 16px;
+  position: relative;
+  place-items: center;
+  align-self: center;
+  justify-self: center;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 1;
+  container-type: size;
+  transition: --home-gauge 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: auxora-home-gauge-in 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.auxora-ring::before,
+.auxora-ring::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* The ring: the spectrum along the whole arc, with the part above the value covered by the card's
+   own colour, leaving a faint track. The mask cuts it to a ring. */
+.auxora-ring::before {
+  background:
+    conic-gradient(from 225deg, transparent 0deg calc(var(--home-gauge) * 2.7deg), rgba(var(--theme-surface-primary-rgb), 0.86) calc(var(--home-gauge) * 2.7deg) 270deg, transparent 270deg),
+    conic-gradient(from 225deg, var(--home-gauge-spectrum), transparent 270deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 1px), #000 calc(100% - var(--home-gauge-stroke)));
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 1px), #000 calc(100% - var(--home-gauge-stroke)));
+}
+
+/* A soft haze just inside the filled part, drawn with a feathered mask rather than a blur filter. */
+.auxora-ring::after {
+  opacity: 0.32;
+  background: conic-gradient(from 225deg, var(--home-gauge-spectrum), transparent 270deg);
+  -webkit-mask:
+    conic-gradient(from 225deg, #000 0deg calc(var(--home-gauge) * 2.7deg), transparent calc(var(--home-gauge) * 2.7deg)),
+    radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 26px), #000 calc(100% - var(--home-gauge-stroke)), transparent calc(100% - var(--home-gauge-stroke) + 1px));
+  -webkit-mask-composite: source-in;
+  mask:
+    conic-gradient(from 225deg, #000 0deg calc(var(--home-gauge) * 2.7deg), transparent calc(var(--home-gauge) * 2.7deg)),
+    radial-gradient(farthest-side, transparent calc(100% - var(--home-gauge-stroke) - 26px), #000 calc(100% - var(--home-gauge-stroke)), transparent calc(100% - var(--home-gauge-stroke) + 1px));
+  mask-composite: intersect;
+}
+
+/* The reading sits in the middle and scales with the ring, so "14 ms" always fits. */
+.auxora-ring > * {
+  position: relative;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@keyframes auxora-home-gauge-in {
+  from { --home-gauge: 0; }
+}
+
+/* Home, on the EDGE. */
+@media (min-width: 1800px) and (min-height: 600px) {
+  body[data-active-widget-id="home"] .auxora-home-link[data-home-card] { gap: 6px; }
+
+  body[data-active-widget-id="home"] .auxora-home-gauge {
+    display: grid;
+    flex: 1 1 0;
+  }
+
+  body[data-active-widget-id="home"] .auxora-home-gauge::before,
+  body[data-active-widget-id="home"] .auxora-home-gauge::after { content: ""; }
+
+  body[data-active-widget-id="home"] .auxora-home-gauge .metric-value {
+    font-size: clamp(44px, 27cqmin, 96px);
+  }
+
+  body[data-active-widget-id="home"] .auxora-home-link[data-home-card] .router-inline-copy {
+    flex: 0 0 auto;
+    text-align: center;
+  }
+
+  body[data-active-widget-id="home"] .auxora-home-link[data-home-card] .auxora-home-link__action {
+    align-self: center;
+  }
+}
+
+/* Media's output card, on the EDGE (the same size range as the EDGE layout in audio.css): the
+   volume ring fills the card's middle, with the slider and Mute under it. Dragging the slider
+   moves the ring with it. */
+@media (min-width: 2000px) and (min-height: 663px) and (max-height: 760px) {
+  .audio-command-grid .audio-master-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .audio-command-grid .audio-master-card > .audio-master-row {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    row-gap: 14px;
+  }
+
+  .audio-command-grid .audio-master-gauge {
+    --home-gauge-stroke: 14px;
+    display: grid;
+    grid-column: 1 / -1;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .audio-command-grid .audio-master-gauge::before,
+  .audio-command-grid .audio-master-gauge::after { content: ""; }
+
+  .audio-command-grid .audio-master-card .audio-master-row .audio-master-gauge strong {
+    font-size: clamp(40px, 26cqmin, 84px);
+  }
+}
+
+/* Prism draws rings in its own spectrum: blue when idle or quiet, through green and yellow, to red
+   when flat out or loud. Network uses the same scale for delay. */
+@media not (forced-colors: active) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .auxora-ring {
+    --home-gauge-spectrum: #4d93ff 0deg, #3ee07a 92deg, #ffd84a 157deg, #ff9a1f 211deg, #ff3b2f 270deg;
+  }
+}
+
+/* Arrivals. Opening a screen lifts its cards into place once (opacity and transform only, about a
+   third of a second, staggered); tapping a card or button presses it in. Nothing repeats. */
+.router-inline-widget.is-arriving :is(.inline-card, .game-focus-card, .game-focus-metric, .system-stat-card, .auxora-glance-hero, .auxora-home-game) {
+  animation: auxora-arrive 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.router-inline-widget.is-arriving :is(.inline-grid, .game-focus-metrics, .auxora-home-played__list) > :nth-child(2) { animation-delay: 0.04s; }
+.router-inline-widget.is-arriving :is(.inline-grid, .game-focus-metrics, .auxora-home-played__list) > :nth-child(3) { animation-delay: 0.08s; }
+.router-inline-widget.is-arriving :is(.inline-grid, .game-focus-metrics, .auxora-home-played__list) > :nth-child(4) { animation-delay: 0.12s; }
+.router-inline-widget.is-arriving :is(.inline-grid, .game-focus-metrics, .auxora-home-played__list) > :nth-child(n + 5) { animation-delay: 0.16s; }
+
+@keyframes auxora-arrive {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+}
+
+:is(.auxora-home-link, .auxora-home-game):active { transform: scale(0.98); }
+:is(.auxora-section-link, .inline-button, .control-button):active { transform: scale(0.96); }
+
+body.dashboard-native-page--motion-off :is(.auxora-ring, .router-inline-widget.is-arriving *),
+body.dashboard-native-page--motion-off :is(.auxora-home-link, .auxora-home-game, .auxora-section-link, .inline-button, .control-button):active {
+  animation: none;
+  transition: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auxora-ring, .router-inline-widget.is-arriving * { animation: none; transition: none; }
+  :is(.auxora-home-link, .auxora-home-game, .auxora-section-link, .inline-button, .control-button):active { transform: none; }
+}
+
+@media (forced-colors: active) {
+  .auxora-ring::before,
+  .auxora-ring::after { display: none; }
+}
+
+body.dashboard-native-page--readability-high-contrast .auxora-ring::after { display: none; }
+
+/* Prism's game tiles with no cover art (the in-game tile, the Gaming shelf, the game face, and the
+   small covers on Home): the picture's hot core inside cooler rings, behind the game's initials,
+   instead of a flat square. Games outside Steam, World of Warcraft among them, have no cover on
+   the PC, so this is what they show. */
+@media not (forced-colors: active) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-emblem, .game-mode-steam-art, .game-face-art, .game-cover):not(:has(img)) {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255, 216, 74, 0.32), rgba(255, 122, 31, 0.24) 18%, rgba(255, 59, 47, 0.12) 32%, transparent 44%),
+      radial-gradient(circle at 50% 50%, transparent 52%, rgba(62, 224, 122, 0.16) 58%, rgba(77, 147, 255, 0.34) 66%, rgba(77, 147, 255, 0.08) 74%, transparent 80%),
+      #050507;
+    border-color: rgba(77, 147, 255, 0.32);
+  }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) :is(.game-focus-emblem, .game-mode-steam-art, .game-face-art, .game-cover):not(:has(img)) > :is(span, b) {
+    color: #fff4dc;
+    text-shadow: 0 0 22px rgba(255, 138, 31, 0.7), 0 0 4px rgba(255, 216, 74, 0.6);
+  }
+}
+
+/* The stage's ambient "breathing" (css/widgets.css, dashboard-visor-breathe) animated two
+   full-screen layers forever, so the compositor redrew the whole EDGE 60 times a second even with
+   nothing changing, including beside a game. On the default Low motion setting it now holds
+   still at its midpoint; High motion keeps it for anyone who wants it. */
+body.dashboard-native-page--motion-low .dashboard-stage-shell::before,
+body.dashboard-native-page--motion-low .dashboard-ambient-layer {
+  animation: none;
+}
+
+/* Media, playing now. With one song card there is nothing to browse, so the "Now playing · 1 of 1"
+   badge over the art goes; the title, artist and "Playing" already sit beside it. */
+.audio-playback-card .audio-album-carousel.is-single .audio-album-carousel__position { display: none; }
+
+/* Prism: a song with no cover shows the picture alone. The title and artist it used to repeat
+   inside the art are already beside it in larger text. */
+@media not (forced-colors: active) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .audio-playback-card .audio-album-cover__placeholder > * {
+    visibility: hidden;
+  }
+}
+
+/* Prism on PC > Performance: the two-minute bars fill cool to hot from the bottom of the chart,
+   so a bar shows the part of the spectrum its value reaches, and the chart reads like the meters.
+   Static: the bars already redraw when a new reading arrives, nothing more. */
+@media not (forced-colors: active) {
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-trend {
+    container-type: size;
+  }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-trend span:not(.is-empty) {
+    border-radius: 4px 4px 1px 1px;
+    background: linear-gradient(0deg, #4d93ff, #3ee07a 34%, #ffd84a 58%, #ff9a1f 78%, #ff3b2f) left bottom / 100% 100cqh no-repeat;
+    opacity: 0.9;
+  }
+  html[data-theme="prism"] body:not(.dashboard-native-page--readability-high-contrast) .system-trend span:not(.is-empty):last-child {
+    opacity: 1;
+    box-shadow: 0 0 14px rgba(255, 154, 31, 0.35);
+  }
+}
+
+/* Theme swatches as tiny dashboards. Each chip shows the theme's page with one of its cards on it
+   (surface colour, a line of its text colour, the accent along the top) and an accent-to-secondary
+   pill beside it, so a theme can be judged before tapping it. Static backgrounds only. */
+.product-swatch__chip {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-swatch__chip::before,
+.product-swatch__chip::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.product-swatch__chip::before {
+  top: 22%;
+  bottom: 30%;
+  left: 7%;
+  width: 50%;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, var(--swatch-a), var(--swatch-a)) left top / 100% 2px no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--swatch-text) 70%, transparent), color-mix(in srgb, var(--swatch-text) 70%, transparent)) 10% 62% / 46% 3px no-repeat,
+    var(--swatch-surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--swatch-text) 12%, transparent);
+}
+
+.product-swatch__chip::after {
+  top: 30%;
+  right: 7%;
+  width: 26%;
+  height: 22%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--swatch-a), var(--swatch-b));
+}
+
+/* On the EDGE the chips grow into the room the settings panel leaves, as long as Appearance still
+   fits one screen: always at Normal text, and at Large and Extra large unless a running game adds
+   its "Create a Profile for" row. Measured at 2048 and 2560 wide. */
+@media (min-width: 2000px) and (min-height: 600px) {
+  :root[data-text-size="normal"] body[data-active-widget-id="theme-studio"] .product-theme-grid .product-swatch__chip,
+  body[data-active-widget-id="theme-studio"] .product-theme-picker:not(:has(.product-game-profile)) .product-theme-grid .product-swatch__chip {
+    height: 56px;
+  }
+}
+
+@media (forced-colors: active) {
+  .product-swatch__chip::before,
+  .product-swatch__chip::after { display: none; }
 }

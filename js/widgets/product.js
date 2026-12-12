@@ -89,7 +89,7 @@
           themes.map(function (theme) {
             return '' +
               '<button class="product-swatch' + (theme.id === activeTheme ? " is-selected" : "") + '" type="button" role="radio" aria-checked="' + (theme.id === activeTheme ? "true" : "false") + '" aria-pressed="' + (theme.id === activeTheme ? "true" : "false") + '" data-theme="' + escapeHtml(theme.id) + '">' +
-                '<span class="product-swatch__chip" style="--swatch-bg:' + escapeHtml(theme.page || "var(--theme-surface-elevated)") + ';--swatch-a:' + escapeHtml(theme.accent || "#2b4d7d") + ';--swatch-b:' + escapeHtml(theme.secondary || theme.accent || "#2b4d7d") + '"></span>' +
+                '<span class="product-swatch__chip" style="--swatch-bg:' + escapeHtml(theme.page || "var(--theme-surface-elevated)") + ';--swatch-a:' + escapeHtml(theme.accent || "#2b4d7d") + ';--swatch-b:' + escapeHtml(theme.secondary || theme.accent || "#2b4d7d") + ';--swatch-surface:' + escapeHtml(theme.surface || theme.page || "var(--theme-surface-elevated)") + ';--swatch-text:' + escapeHtml(theme.text || "var(--theme-text)") + '"></span>' +
                 '<strong>' + escapeHtml(theme.name) + '</strong>' +
               '</button>';
           }).join("") +
@@ -878,12 +878,21 @@
       return Number.isFinite(parsed) ? Math.round(parsed) + (suffix || "") : "--";
     }
 
-    function homeCard(label, reading, detail, destination, action) {
-      return '<button type="button" class="metric-card inline-card auxora-home-link" data-home-open="' + destination + '">' +
+    // gauge is how far round its ring a reading sits, 0 to 100, or null for a card without a ring.
+    // The ring only shows where the Home layout has room for it; elsewhere the card is unchanged.
+    function homeCard(label, reading, detail, destination, action, gauge) {
+      var ring = gauge === undefined ? "" : ' data-home-gauge style="--home-gauge:' + (gauge == null || !Number.isFinite(Number(gauge)) ? 0 : Math.round(Math.min(100, Math.max(0, Number(gauge))))) + '"';
+      return '<button type="button" class="metric-card inline-card auxora-home-link" data-home-open="' + destination + '"' + (gauge === undefined ? "" : ' data-home-card="' + escapeHtml(label.toLowerCase()) + '"') + '>' +
         '<span class="metric-label">' + escapeHtml(label) + '</span>' +
-        '<span class="metric-value">' + escapeHtml(reading) + '</span>' +
+        (gauge === undefined
+          ? '<span class="metric-value">' + escapeHtml(reading) + '</span>'
+          : '<span class="auxora-home-gauge auxora-ring"' + ring + '><span class="metric-value">' + escapeHtml(reading) + '</span></span>') +
         '<span class="router-inline-copy">' + escapeHtml(detail) + '</span>' +
         '<span class="auxora-home-link__action">' + escapeHtml(action) + '</span></button>';
+    }
+
+    function reading(raw) {
+      return raw == null || raw === "" || !Number.isFinite(Number(raw)) ? null : Number(raw);
     }
 
     function activeScene() {
@@ -963,6 +972,7 @@
       var networkProbe = networkProbeKind();
       var calendarReading = entries.length ? text(entries[0].title, "Event") : !state.calendar ? "Waiting for data" : state.calendar.configured === false ? "Not connected" : !state.calendar.sampledAt ? "Waiting for data" : "Nothing planned";
       var calendarDetail = entries.length ? text(entries[0].time, text(entries[0].detail, "Upcoming")) : state.calendar && state.calendar.configured === false ? "Add a calendar to see events" : "Your upcoming schedule";
+      var calendarInUse = entries.length > 0 || Boolean(state.calendar && state.calendar.configured);
       var now = new Date();
       var games = recentGames();
       var temperature = state.system && state.system.cpuTemp != null && Number(state.system.cpuTemp) > 0 ? " · " + value(state.system.cpuTemp, "°C") : "";
@@ -979,9 +989,14 @@
         '</div>' +
         '<div class="auxora-home-main">' +
         '<div class="inline-grid inline-grid--3">' +
-          homeCard("CPU", value(state.system && state.system.cpu, "%"), "Memory Used " + value(state.system && state.system.ram, "%") + temperature, "system", "View performance") +
-          homeCard("Network", state.network && state.network.ping != null ? value(state.network.ping, " ms") : "--", state.network && state.network.name ? "Response time · " + state.network.name : "Response time", "network", "Open Network") +
-          homeCard("Next event", calendarReading, calendarDetail, "calendar", "Open Calendar") +
+          homeCard("CPU", value(state.system && state.system.cpu, "%"), "Memory Used " + value(state.system && state.system.ram, "%") + temperature, "system", "View performance", reading(state.system && state.system.cpu)) +
+          // The network ring fills with delay: 150 ms or more is a full ring.
+          homeCard("Network", state.network && state.network.ping != null ? value(state.network.ping, " ms") : "--", state.network && state.network.name ? "Response time · " + state.network.name : "Response time", "network", "Open Network", reading(state.network && state.network.ping) == null ? null : Math.min(100, reading(state.network.ping) / 1.5)) +
+          // Calendar is optional. Until one is connected the third card is the graphics card, which
+          // matters more beside a game than a reminder to set up a calendar.
+          (calendarInUse
+            ? homeCard("Next event", calendarReading, calendarDetail, "calendar", "Open Calendar")
+            : homeCard("GPU", value(state.system && state.system.gpu, "%"), state.system && state.system.gpuTemp != null && Number(state.system.gpuTemp) > 0 ? "Graphics · " + value(state.system.gpuTemp, "°C") : "Graphics", "system", "View graphics", reading(state.system && state.system.gpu))) +
         '</div>' +
         (games.length ? '<section class="auxora-home-played" data-ui-key="home-played" aria-label="Recently played"><div class="auxora-home-played__title">Recently played</div><div class="auxora-home-played__list">' + games.map(function (game) {
           return '<button type="button" class="auxora-home-game" data-ui-key="home-game-' + escapeHtml(game.key) + '" data-home-open="' + escapeHtml(game.destination) + '">' + (game.cover || "") + '<strong>' + escapeHtml(game.name) + '</strong><span class="auxora-home-game__line">' + escapeHtml(game.line) + '</span></button>';
